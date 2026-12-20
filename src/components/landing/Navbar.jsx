@@ -44,8 +44,8 @@ export default function Navbar() {
             </div>
             <div className="hidden items-center gap-2 lg:flex">
               {userRole && <Link href="/dashboard" className="btn-glass px-5">Go to Dashboard</Link>}
-              {!userRole && <Link href="/dashboard" className="btn-glass px-5">Go to Dashboard</Link>}
-              <Link href={userRole ? "#programs" : "/register"} className="btn-primary px-5">{userRole ? "Explore Courses" : "Enroll Now"}</Link>
+              {!userRole && <Link href="/login?redirect=%2Fdashboard" className="btn-glass px-5">Go to Dashboard</Link>}
+              <Link href={userRole ? "/dashboard/courses" : "/login?redirect=%2Fdashboard%2Fcourses"} className="btn-primary px-5">{userRole ? "Explore Courses" : "Enroll Now"}</Link>
             </div>
             <button type="button" className="glass-pill grid h-11 w-11 place-items-center text-white lg:hidden" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label="Toggle navigation">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -59,8 +59,8 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link href="/dashboard" className="btn-glass mt-2 w-full">Go to Dashboard</Link>
-            <Link href={userRole ? "#programs" : "/register"} onClick={() => setMenuOpen(false)} className="btn-primary mt-2 w-full">{userRole ? "Explore Courses" : "Enroll Now"}</Link>
+            <Link href={userRole ? "/dashboard" : "/login?redirect=%2Fdashboard"} className="btn-glass mt-2 w-full">Go to Dashboard</Link>
+            <Link href={userRole ? "/dashboard/courses" : "/login?redirect=%2Fdashboard%2Fcourses"} onClick={() => setMenuOpen(false)} className="btn-primary mt-2 w-full">{userRole ? "Explore Courses" : "Enroll Now"}</Link>
           </div>
         )}
       </nav>

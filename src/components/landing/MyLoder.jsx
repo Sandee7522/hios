@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const MyLoader = () => {
-  const brandName = "HIOS";
+  const brandName = "VELHU";
 
   // Har letter ke liye animation settings
   const containerVars = {
@@ -52,7 +52,7 @@ const MyLoader = () => {
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
           />
         </div>
-        {/* Animated HIOS Text */}
+        {/* Animated VELHU Text */}
         <motion.h2
           variants={containerVars}
           initial="initial"

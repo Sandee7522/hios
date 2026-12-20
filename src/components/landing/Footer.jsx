@@ -25,11 +25,10 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-white">Popular Courses</h3>
             <div className="mt-5 space-y-3 text-sm text-slate-200/65">
-              <Link className="block hover:text-white" href="#programs">Frontend Development</Link>
-              <Link className="block hover:text-white" href="#programs">Backend Development</Link>
-              <Link className="block hover:text-white" href="#programs">Full Stack Development</Link>
-              <Link className="block hover:text-white" href="#programs">Digital Marketing</Link>
-              <Link className="block text-emerald-100 hover:text-white" href="#programs">Free Webinars with Certificate</Link>
+              <Link className="block hover:text-white" href="/dashboard/courses">Explore All Courses</Link>
+              <Link className="block hover:text-white" href="/dashboard/courses?category=Development">Development Courses</Link>
+              <Link className="block hover:text-white" href="/dashboard/courses?category=Marketing">Marketing Courses</Link>
+              <Link className="block text-emerald-100 hover:text-white" href="/dashboard/courses?category=Free">Free Webinars</Link>
             </div>
           </div>
           <div>

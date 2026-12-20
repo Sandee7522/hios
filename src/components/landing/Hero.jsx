@@ -34,7 +34,7 @@ export default function Hero() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="#programs" className="btn-primary">Explore Courses <ArrowRight size={18} /></Link>
-              <Link href="/dashboard" className="btn-glass">Go to Dashboard</Link>
+              <Link href="/login?redirect=%2Fdashboard" className="btn-glass">Go to Dashboard</Link>
               <a href="tel:+918368427931" className="btn-glass">Call Now</a>
             </div>
             <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-200/75">

@@ -22,6 +22,10 @@ export default function AuthPage() {
 function AuthPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const redirectTo = searchParams.get('redirect');
+  const safeRedirect = redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')
+    ? redirectTo
+    : '/dashboard';
   const [isSignUp, setIsSignUp] = useState(false);
 
   // Open Sign Up panel if redirected from /register
@@ -105,12 +109,12 @@ function AuthPageContent() {
       };
       if (!token || !role) throw new Error('Invalid server response');
       setAuthData(token, role, user);
-      setTimeout(() => router.push('/dashboard'), 100);
+      setTimeout(() => router.push(safeRedirect), 100);
     } catch (err) {
       setLoginError(err.message);
       setLoginLoading(false);
     }
-  }, [loginEmail, loginPassword, router]);
+  }, [loginEmail, loginPassword, router, safeRedirect]);
 
   /* ============ VERIFY ADMIN LOGIN OTP ============ */
   const handleAdminOtpVerify = useCallback(async (e) => {
@@ -136,12 +140,12 @@ function AuthPageContent() {
       if (!token) throw new Error('Verification failed');
 
       setAuthData(token, role, { _id: user?.id, id: user?.id, name: user?.name, email: user?.email });
-      setTimeout(() => router.push('/dashboard'), 100);
+      setTimeout(() => router.push(safeRedirect), 100);
     } catch (err) {
       setAdminOtpError(err.message);
       setAdminOtpLoading(false);
     }
-  }, [adminOtpValues, adminOtpEmail, router]);
+  }, [adminOtpValues, adminOtpEmail, router, safeRedirect]);
 
   /* ============ RESEND ADMIN LOGIN OTP ============ */
   const handleAdminResendOtp = useCallback(async () => {
@@ -215,12 +219,12 @@ function AuthPageContent() {
       if (!token) throw new Error('Verification failed');
 
       setAuthData(token, role, { _id: user?.id, id: user?.id, name: user?.name, email: user?.email });
-      setTimeout(() => router.push('/dashboard'), 100);
+      setTimeout(() => router.push(safeRedirect), 100);
     } catch (err) {
       setOtpError(err.message);
       setOtpLoading(false);
     }
-  }, [otpValues, otpEmail, router]);
+  }, [otpValues, otpEmail, router, safeRedirect]);
 
   /* ============ RESEND OTP ============ */
   const handleResendOtp = useCallback(async () => {

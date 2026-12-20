@@ -4,6 +4,7 @@ import { serverError, success } from "@/utils/apiResponse";
 import { VerifyToken } from "@/utils/jwt";
 import { NextResponse } from "next/server";
 import * as z from "zod";
+import { Courses } from "@/models/schemaModal";
 
 const makeEnrollSchema = z.object({
   courseId: z.string().min(1, "Course id required"),
@@ -25,12 +26,22 @@ export async function POST(req) {
     const body = await req.json();
     const validated = makeEnrollSchema.parse(body);
 
+    const course = await Courses.findById(validated.courseId).select("totalFee price isPublished").lean();
+    if (!course || !course.isPublished) {
+      return NextResponse.json(
+        { success: false, message: "Course not found or not available" },
+        { status: 404 },
+      );
+    }
+
+    const actualFee = Number(course.totalFee ?? course.price ?? 0);
+
     const service = new PaymentServise();
     const result = await service.enrollUserProcess({
       userId: tokenResult.data.user._id,
       courseId: validated.courseId,
       totalPaid: 0,
-      remainingAmount: validated.totalFee || 0,
+      remainingAmount: actualFee,
     });
 
     if (!result.success) {

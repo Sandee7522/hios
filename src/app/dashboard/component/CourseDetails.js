@@ -162,7 +162,7 @@ export default function GetCourseBySlug() {
           </p>
         )}
 
-        <button className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
+        <button type="button" className="btn-accent mt-4 w-full">
           Enroll Now
         </button>
       </div>

@@ -34,10 +34,10 @@ export default function WhyChooseUs() {
         <div className="glass-card mt-8 flex flex-col gap-6 overflow-hidden p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <div>
             <span className="glass-pill border-emerald-200/30 bg-emerald-300/10 px-3 py-2 text-xs font-bold text-emerald-100">FREE • CERTIFICATE</span>
-            <h3 className="mt-4 text-2xl font-black text-white md:text-3xl">Join an upcoming Free Webinars with Certificate session</h3>
+            <h3 className="mt-4 text-2xl font-black text-white md:text-3xl">Join an upcoming free webinar session</h3>
             <p className="mt-2 text-slate-200/72">Explore coding, AI tools, and career growth with expert-led live workshops.</p>
           </div>
-          <Link href="/register" className="btn-accent shrink-0">Register Free <ArrowRight size={17} /></Link>
+          <Link href="/courses/free-webinars-with-certificate" className="btn-accent shrink-0">Register Free <ArrowRight size={17} /></Link>
         </div>
       </div>
     </section>

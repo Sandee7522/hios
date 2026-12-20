@@ -7,28 +7,39 @@ export default function Footer() {
       <div className="mx-auto max-w-[1380px] px-5 py-14 md:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr]">
           <div>
-            <Link href="/" className="flex items-center gap-3" aria-label="VELHU home">
-              <span className="grid h-10 w-10 place-items-center border border-white/20 bg-white/[0.08] text-sm font-black text-white [clip-path:polygon(25%_6%,75%_6%,100%_50%,75%_94%,25%_94%,0_50%)]">V</span>
-              <span className="text-xl font-black text-white">VELHU</span>
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="VELHU home">
+              <span className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/95 shadow-[0_8px_24px_rgba(2,6,23,.28)]">
+                <img
+                  src="/velhu-logo.avif"
+                  alt="VELHU Logo"
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-10 w-10 object-contain"
+                />
+              </span>
             </Link>
             <p className="mt-5 max-w-sm leading-7 text-slate-200/65">Learn. Build. Grow. <span className="block font-mono text-xs tracking-[0.14em] text-blue-100/60">ONLINE &amp; BLENDED LEARNING</span></p>
           </div>
           <div>
             <h3 className="font-bold text-white">Quick Links</h3>
             <div className="mt-5 space-y-3 text-sm text-slate-200/65">
-              <Link className="block hover:text-white" href="#about">About</Link>
-              <Link className="block hover:text-white" href="#programs">Courses</Link>
-              <Link className="block hover:text-white" href="#categories">Categories</Link>
-              <Link className="block hover:text-white" href="/dashboard">Dashboard</Link>
+              <Link className="block hover:text-white" href="/#about">About</Link>
+              <Link className="block hover:text-white" href="/#programs">Courses</Link>
+              <Link className="block hover:text-white" href="/#categories">Categories</Link>
+              <Link className="block hover:text-white" href="/#faq">FAQ</Link>
+              <Link className="block hover:text-white" href="/login?redirect=%2Fdashboard">Dashboard</Link>
             </div>
           </div>
           <div>
             <h3 className="font-bold text-white">Popular Courses</h3>
             <div className="mt-5 space-y-3 text-sm text-slate-200/65">
-              <Link className="block hover:text-white" href="/dashboard/courses">Explore All Courses</Link>
-              <Link className="block hover:text-white" href="/dashboard/courses?category=Development">Development Courses</Link>
-              <Link className="block hover:text-white" href="/dashboard/courses?category=Marketing">Marketing Courses</Link>
-              <Link className="block text-emerald-100 hover:text-white" href="/dashboard/courses?category=Free">Free Webinars</Link>
+              <Link className="block hover:text-white" href="/courses/frontend-development">Frontend Development</Link>
+              <Link className="block hover:text-white" href="/courses/backend-development">Backend Development</Link>
+              <Link className="block hover:text-white" href="/courses/full-stack-development">Full Stack Development</Link>
+              <Link className="block hover:text-white" href="/courses/digital-marketing">Digital Marketing</Link>
+              <Link className="block text-emerald-100 hover:text-white" href="/courses/free-webinars-with-certificate">Free Webinars with Certificate</Link>
             </div>
           </div>
           <div>

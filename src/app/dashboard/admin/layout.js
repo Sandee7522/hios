@@ -1,9 +1,24 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import DashboardLayout from "../component/DashboardLayout";
 import Sidebar from "./Sidebar";
+import { getUserRole, isAuthenticated } from "../utils/auth";
 
 export default function AdminLayout({ children }) {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isAuthenticated() || getUserRole() !== "admin") {
+      router.replace("/login?redirect=%2Fdashboard%2Fadmin");
+    }
+  }, [router]);
+
+  if (!isAuthenticated() || getUserRole() !== "admin") {
+    return null;
+  }
+
   return (
     <DashboardLayout role="admin">
       <div className="flex min-h-screen">

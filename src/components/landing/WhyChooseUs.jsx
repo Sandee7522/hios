@@ -3,6 +3,8 @@
 import { Award, Briefcase, CalendarCheck, MessageCircleMore, Presentation, Users } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import ScrollReveal from "@/components/common/ScrollReveal";
+import TiltCard3D from "@/components/common/TiltCard3D";
 
 export default function WhyChooseUs() {
   const features = [
@@ -17,18 +19,21 @@ export default function WhyChooseUs() {
     <section id="why-us" className="section-shell">
       <div className="mx-auto max-w-[1380px] px-5 md:px-8">
         <div className="mb-10 text-center">
-          <span className="section-index">04 / Why VELHU</span>
           <h2 className="mt-4 text-4xl font-black tracking-[-0.045em] text-white md:text-6xl">Everything you need to keep learning.</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {features.map(([title, copy, Icon]) => (
-            <article key={title} className="glass-card flex items-start gap-4 p-5">
-              <div className="glass-pill grid h-12 w-12 shrink-0 place-items-center text-blue-100"><Icon size={21} /></div>
-              <div>
-                <h3 className="font-bold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-200/70">{copy}</p>
-              </div>
-            </article>
+          {features.map(([title, copy, Icon], index) => (
+            <ScrollReveal key={title} delay={index * 0.07}>
+              <TiltCard3D className="relative">
+                <article className="glass-card flex items-start gap-4 p-5">
+                  <div className="glass-pill grid h-12 w-12 shrink-0 place-items-center text-blue-100"><Icon size={21} /></div>
+                  <div>
+                    <h3 className="font-bold text-white">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-200/70">{copy}</p>
+                  </div>
+                </article>
+              </TiltCard3D>
+            </ScrollReveal>
           ))}
         </div>
         <div className="glass-card mt-8 flex flex-col gap-6 overflow-hidden p-6 md:flex-row md:items-center md:justify-between md:p-8">

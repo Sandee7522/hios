@@ -71,7 +71,6 @@ function ModulesPageContent() {
           allowedRoles: ["user", "student"],
         });
 
-        console.log("[Modules] MODULE_BY_COURSEID response:", res);
 
         // Response shape: { message, data: [...] }
         const list = Array.isArray(res?.data) ? res.data : [];
@@ -152,7 +151,6 @@ function ModulesPageContent() {
         allowedRoles: ["user", "student"],
       });
 
-      console.log("[Modules] GET_LESSON response:", res);
 
       // Response shape: { message, data: [...] }
       const list = Array.isArray(res?.data) ? res.data : [];
@@ -196,7 +194,6 @@ function ModulesPageContent() {
         body: { id: mod._id },
         allowedRoles: ["user", "student"],
       });
-      console.log("[Modules] GET_ALL_MODULES_BYID response:", res);
       const detail = res?.data;
       if (detail) {
         setSelectedModule((prev) => ({ ...prev, ...detail }));

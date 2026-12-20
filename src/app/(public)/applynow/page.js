@@ -61,7 +61,6 @@ export default function ApplyCoursePage() {
     try {
       await new Promise((res) => setTimeout(res, 1000));
 
-      console.log("Submitted Data:", formData);
 
       alert("Application submitted successfully ✅");
       router.push("/dashboard/courses");

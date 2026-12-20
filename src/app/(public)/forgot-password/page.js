@@ -140,6 +140,17 @@ export default function ForgotPasswordPage() {
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px]" />
           </div>
+          <span className="relative z-10 mb-4 grid h-28 w-28 place-items-center rounded-full border border-white/30 bg-white/95 shadow-[0_12px_32px_rgba(2,6,23,.35)]">
+            <img
+              src="/velhu-logo.avif"
+              alt="VELHU Logo"
+              width={96}
+              height={96}
+              loading="eager"
+              decoding="async"
+              className="h-24 w-24 object-contain"
+            />
+          </span>
           <div className="relative w-52 h-52 rounded-2xl overflow-hidden mb-6 shadow-xl shadow-cyan-900/20 border border-cyan-800/20">
             <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learner securely recovering course account access" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
           </div>
@@ -155,9 +166,17 @@ export default function ForgotPasswordPage() {
         <div className="col-span-1 lg:col-span-3 p-8 sm:p-10 lg:p-12 flex flex-col justify-center min-h-140">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-3 mb-7 justify-center">
-            <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-800/30">
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learner securely recovering course account access" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
-            </div>
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-white/95 shadow-[0_8px_24px_rgba(2,6,23,.28)]">
+              <img
+                src="/velhu-logo.avif"
+                alt="VELHU Logo"
+                width={44}
+                height={44}
+                loading="eager"
+                decoding="async"
+                className="h-10 w-10 object-contain"
+              />
+            </span>
             <div>
               <p className="text-cyan-400/60 text-[10px] tracking-wider uppercase">VELHU</p>
               <p className="text-white font-bold text-sm">LEARN. BUILD. GROW.</p>

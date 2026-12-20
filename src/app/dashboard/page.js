@@ -15,33 +15,25 @@ export default function DashboardPage() {
             const authenticated = isAuthenticated();
             const role = getUserRole();
 
-            console.log('Dashboard routing check:', { authenticated, role }); // Debug log
-
             if (!authenticated) {
-                // Redirect to login if not authenticated
-                console.log('Not authenticated, redirecting to login');
-                router.push('/login');
+                router.replace('/login?redirect=%2Fdashboard');
                 return;
             }
 
             // Redirect to appropriate dashboard based on role
             switch (role) {
                 case 'admin':
-                    console.log('Redirecting to admin dashboard');
-                    router.push('/dashboard/admin');
+                    router.replace('/dashboard/admin');
                     break;
                 case 'instructor':
-                    console.log('Redirecting to instructor dashboard');
-                    router.push('/dashboard/instractor-dashboard');
+                    router.replace('/dashboard/instractor-dashboard');
                     break;
                 case 'user':
-                    console.log('Redirecting to user dashboard');
-                    router.push('/dashboard/courses');
+                    router.replace('/dashboard/courses');
                     break;
                 default:
                     // If role is not recognized, redirect to login
-                    console.log('Role not recognized:', role, 'redirecting to login');
-                    router.push('/login');
+                    router.replace('/login?redirect=%2Fdashboard');
             }
         };
 

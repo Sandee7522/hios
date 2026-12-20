@@ -14,6 +14,11 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "VELHU | Learn. Build. Grow.",
   description: "Discover structured online and blended courses, mentor guidance, and practical projects with VELHU.",
+  icons: {
+    icon: "/velhu-logo.avif",
+    shortcut: "/velhu-logo.avif",
+    apple: "/velhu-logo.avif",
+  },
 };
 
 import Providers from "./providers";

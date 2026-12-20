@@ -14,9 +14,9 @@ const levelLabels = {
   advanced: "Advanced",
 };
 
-export default function Programs() {
+export default function Programs({ initialCategory = "All" }) {
   const [courses, setCourses] = useState([]);
-  const [activeTab, setActiveTab] = useState("All");
+  const [activeTab, setActiveTab] = useState(initialCategory);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -37,7 +37,13 @@ export default function Programs() {
           isPublished: true,
         }),
       });
-      const data = await response.json();
+      const text = await response.text();
+      let data;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch {
+        throw new Error("The courses API returned an invalid response.");
+      }
       if (!response.ok || data?.status !== 200) {
         throw new Error(data?.message || "Failed to load courses.");
       }
@@ -57,6 +63,10 @@ export default function Programs() {
   useEffect(() => {
     fetchCourses();
   }, [fetchCourses]);
+
+  useEffect(() => {
+    setActiveTab(initialCategory);
+  }, [initialCategory]);
 
   const tabs = useMemo(() => {
     const categoryNames = courses
@@ -214,7 +224,10 @@ export default function Programs() {
             </p>
           </div>
           <TiltCard3D className="relative mx-auto w-full max-w-md rounded-[18px] border border-white/25 bg-gradient-to-br from-white/[0.14] to-blue-300/[0.06] p-6 text-center shadow-[0_20px_50px_rgba(2,6,23,.38)]" tilt={5}>
-            <div className="mx-auto grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 font-black text-white">V</div>
+            <div className="mx-auto grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-white/30 bg-white p-1 shadow-[0_8px_24px_rgba(2,6,23,.28)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/velhu-logo.avif" alt="VELHU" width={48} height={48} className="h-full w-full rounded-full object-cover" />
+            </div>
             <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-blue-100/70">CERTIFICATE OF COMPLETION</p>
             <p className="mt-3 text-lg font-bold text-white">VELHU Learner</p>
             <p className="mt-2 text-sm text-slate-200/70">Course Completion &amp; Practical Project</p>

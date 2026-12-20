@@ -169,7 +169,7 @@ async function seed() {
     {
       $set: {
         bio: "Expert educator and mentor at VELHU.",
-        phone: "+91 83684 27931",
+        phone: "+91 97944 03924",
         username: "velhu-expert-mentor",
         instructorStatus: "approved",
       },

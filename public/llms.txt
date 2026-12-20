@@ -1,0 +1,32 @@
+# VELHU
+
+VELHU Skills is the learning platform for practical, mentor-led online and live courses and free webinars with certificates.
+
+- Learning Platform: https://skills.vellhu.co
+- Parent Company: https://www.vellhu.com/
+
+## Courses
+
+- [Frontend Development](https://skills.vellhu.co/courses/frontend-development) - Practical frontend skills for building responsive, modern user interfaces.
+- [Backend Development](https://skills.vellhu.co/courses/backend-development) - Server-side development fundamentals for secure and scalable applications.
+- [Full Stack Development](https://skills.vellhu.co/courses/full-stack-development) - End-to-end web development covering frontend, backend, databases, and deployment.
+- [Digital Marketing](https://skills.vellhu.co/courses/digital-marketing) - Practical marketing strategies across search, social media, content, and analytics.
+- [Free Webinars with Certificate](https://skills.vellhu.co/courses/free-webinars-with-certificate) - Mentor-led introductory sessions with participation certificates.
+
+## Key Pages
+
+- [Home](https://skills.vellhu.co/)
+- [Courses](https://skills.vellhu.co/courses)
+- [Course Categories](https://skills.vellhu.co/categories)
+- [About](https://skills.vellhu.co/about)
+- [FAQ](https://skills.vellhu.co/#faq)
+- [Contact](https://skills.vellhu.co/contact)
+- [Privacy Policy](https://skills.vellhu.co/privacy-policy)
+- [Terms of Service](https://skills.vellhu.co/terms-of-service)
+- [VELHU Parent Company](https://www.vellhu.com/)
+
+## Contact
+
+Location: Noida, Delhi NCR
+Phone: +91 97944 03924
+Email: velhusupport@gmail.com

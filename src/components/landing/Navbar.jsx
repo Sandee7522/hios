@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { getUserRole } from "@/app/dashboard/utils/auth";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [userRole] = useState(() => getUserRole());
@@ -27,12 +29,17 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setMenuOpen(false), 0);
+    return () => window.clearTimeout(timeout);
+  }, [pathname]);
+
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "#about" },
-    { name: "Courses", href: "#programs" },
-    { name: "Categories", href: "#categories" },
-    { name: "Contact", href: "#contact" },
+    { name: "About", href: "/about" },
+    { name: "Courses", href: "/courses" },
+    { name: "Categories", href: "/categories" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
@@ -41,22 +48,22 @@ export default function Navbar() {
         <div className="mx-auto max-w-[1680px] px-5 md:px-8">
           <div className="flex h-16 items-center justify-between md:h-20">
             <Link href="/" className="inline-flex items-center gap-2.5" aria-label="VELHU home">
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/95 shadow-[0_8px_24px_rgba(2,6,23,.24)] md:h-12 md:w-12">
+              <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-full border border-white/20 bg-white shadow-[0_8px_24px_rgba(2,6,23,.24)] md:h-18 md:w-18">
                 <img
                   src="/velhu-logo.avif"
                   alt="VELHU Logo"
-                  width={44}
-                  height={44}
+                  width={62}
+                  height={62}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-9 w-9 object-contain md:h-10 md:w-10"
+                  className="h-full w-full scale-[0.9] rounded-full object-cover"
                 />
               </span>
             </Link>
             <div className="hidden items-center gap-7 lg:flex">
               {navLinks.map((link) => (
-                <Link key={link.name} href={link.href} className="text-sm font-semibold text-slate-200/75 transition-colors duration-250 hover:text-white">
+                <Link key={link.name} href={link.href} className={`text-sm font-semibold transition-colors duration-250 hover:text-white ${pathname === link.href || (link.href !== "/" && pathname?.startsWith(`${link.href}/`)) ? "text-white" : "text-slate-200/75"}`}>
                   {link.name}
                 </Link>
               ))}
@@ -74,7 +81,7 @@ export default function Navbar() {
         {menuOpen && (
           <div className="glass-card mx-4 mb-4 max-h-[calc(100vh-6rem)] overflow-y-auto p-3 lg:hidden" data-lenis-prevent="true">
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.href} onClick={() => setMenuOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-100 hover:bg-white/[0.08]">
+              <Link key={link.name} href={link.href} onClick={() => setMenuOpen(false)} className={`block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-white/[0.08] ${pathname === link.href || (link.href !== "/" && pathname?.startsWith(`${link.href}/`)) ? "bg-white/[0.10] text-white" : "text-slate-100"}`}>
                 {link.name}
               </Link>
             ))}

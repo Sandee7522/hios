@@ -1,8 +1,8 @@
-# SARKAR CAREER ACADEMY 
+# VELHU
 
-   - Learning Management System
+   - Online E-Learning Platform
 
-A full-stack LMS built with **Next.js (App Router)**, **MongoDB**, **Razorpay**, and **Cloudinary**.
+A full-stack Next.js web platform for VELHU, built with **Next.js (App Router)**, **MongoDB**, **Razorpay**, and **Cloudinary**.
 
 ---
 

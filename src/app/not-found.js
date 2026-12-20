@@ -32,14 +32,14 @@ export default function NotFound() {
         <div className="flex gap-4 justify-center">
           <button
             onClick={() => router.back()}
-            className="px-6 py-3 bg-white/10 hover:bg-white/20 rounded-lg backdrop-blur transition"
+            className="btn-glass"
           >
             Go Back
           </button>
 
           <button
             onClick={() => router.push("/")}
-            className="px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg transition"
+            className="btn-accent"
           >
             Go Home
           </button>

@@ -82,10 +82,256 @@
 
 
 body {
-  background: radial-gradient(circle at top center, #1e293b 0%, #020617 100%);
+  background:
+    radial-gradient(circle at 82% 10%, rgba(40, 97, 255, 0.28), transparent 28rem),
+    radial-gradient(circle at 12% 46%, rgba(18, 57, 196, 0.20), transparent 30rem),
+    linear-gradient(135deg, #060d29 0%, #0a1f6e 52%, #1239c4 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Inter, Arial, Helvetica, sans-serif;
   min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 8px 32px rgba(2, 6, 23, 0.35);
+  --glass-radius: 16px;
+  --glass-blue: rgba(226, 232, 240, 0.80);
+  --velhu-navy: #071440;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--glass-radius);
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease, background 250ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 14px 38px rgba(2, 6, 23, 0.42), 0 0 28px rgba(59, 130, 246, 0.16);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 9999px;
+}
+
+.btn-primary,
+.btn-glass,
+.btn-ghost,
+.btn-accent,
+.btn-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: var(--velhu-navy);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 30px rgba(96, 165, 250, 0.38), 0 0 18px rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-glass:active,
+.btn-ghost:active,
+.btn-accent:active,
+.btn-tab:active {
+  transform: scale(0.98);
+}
+
+.btn-primary svg,
+.btn-primary span,
+.btn-accent svg,
+.btn-accent span {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover svg,
+.btn-accent:hover svg {
+  transform: translateX(4px);
+}
+
+.btn-glass,
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.btn-glass:hover,
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.50);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(226, 232, 240, 0.90);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.10);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.40);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.52), 0 0 16px rgba(96, 165, 250, 0.24);
+  transform: translateY(-2px);
+}
+
+.btn-tab {
+  min-height: 38px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.875rem;
+}
+
+.btn-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-tab.active,
+.btn-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: #06113A;
+  border-color: rgba(255, 255, 255, 0.70);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.22);
+}
+
+.btn-primary:disabled,
+.btn-glass:disabled,
+.btn-ghost:disabled,
+.btn-accent:disabled,
+.btn-tab:disabled,
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+button,
+input[type="submit"],
+input[type="button"] {
+  font: inherit;
+  cursor: pointer;
+}
+
+button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+}
+
+.velhu-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
+  background:
+    linear-gradient(125deg, rgba(255,255,255,0.035) 0%, transparent 28%, rgba(255,255,255,0.018) 55%, transparent 72%),
+    radial-gradient(circle at 82% 10%, rgba(40, 97, 255, 0.24), transparent 26rem),
+    radial-gradient(circle at 15% 55%, rgba(18, 57, 196, 0.22), transparent 32rem),
+    linear-gradient(135deg, #060d29 0%, #0a1f6e 52%, #1239c4 100%);
+}
+
+.velhu-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.30;
+  background-image:
+    linear-gradient(115deg, transparent 0 37%, rgba(255,255,255,0.035) 37.2%, transparent 37.8%),
+    linear-gradient(115deg, transparent 0 68%, rgba(255,255,255,0.025) 68.2%, transparent 68.8%);
+}
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  color: rgba(226, 232, 240, 0.72);
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(96, 165, 250, 0.10), rgba(255,255,255,0.025)),
+    rgba(255,255,255,0.045);
+  border: 1px dashed rgba(191, 219, 254, 0.28);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.section-shell {
+  position: relative;
+  padding: 6.5rem 0;
+}
+
+.section-index {
+  font-family: var(--font-geist-mono), monospace;
+  letter-spacing: 0.16em;
+  color: rgba(191, 219, 254, 0.72);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(147, 197, 253, 0.95);
+  outline-offset: 3px;
 }
 
 /* Scrollbar Styling */

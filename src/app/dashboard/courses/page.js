@@ -5,38 +5,72 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import DashboardLayout from "../component/DashboardLayout";
 import { GET_ALL_COURSES } from "../utils/api";
-import { requestWithAuth } from "../utils/apiClient";
-import MyLoader from "@/components/landing/MyLoder";
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const fetchCourses = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch(GET_ALL_COURSES, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          page: 1,
+          pageSize: 100,
+          sort: "desc",
+          sortBy: "created_at",
+          isPublished: true,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || data?.status !== 200) {
+        throw new Error(data?.message || "Failed to load courses.");
+      }
+      const courseList =
+        data?.data?.data ||
+        data?.data ||
+        [];
+      setCourses(Array.isArray(courseList) ? courseList : []);
+    } catch (fetchError) {
+      setError(fetchError?.message || "Failed to load courses.");
+      setCourses([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        const response = await requestWithAuth(GET_ALL_COURSES, {
-          method: "POST",
-          body: { page: 1, pageSize: 20, sort: "desc" },
-          allowedRoles: ["user", "student"],
-        });
-
-        const apiCourses = response?.data?.data || [];
-        setCourses(apiCourses);
-      } catch (err) {
-        console.error("Failed to load courses:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchCourses();
   }, []);
 
   if (loading) {
     return (
       <DashboardLayout role="user">
-        <MyLoader />
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Loading courses">
+          {[1, 2, 3].map((item) => (
+            <div key={item} className="glass-card h-72 animate-pulse p-5">
+              <div className="h-36 rounded-xl bg-white/[0.08]" />
+              <div className="mt-5 h-5 w-4/5 rounded-full bg-white/[0.10]" />
+              <div className="mt-4 h-4 w-1/2 rounded-full bg-white/[0.07]" />
+            </div>
+          ))}
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  if (error) {
+    return (
+      <DashboardLayout role="user">
+        <div className="glass-card mx-auto max-w-xl py-12 text-center">
+          <p className="text-white">Unable to load courses.</p>
+          <p className="mt-2 text-sm text-slate-300/70">{error}</p>
+          <button type="button" onClick={fetchCourses} className="btn-glass mt-5">Retry</button>
+        </div>
       </DashboardLayout>
     );
   }
@@ -70,7 +104,7 @@ export default function CoursesPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05, duration: 0.4 }}
               >
-                <Link href={`/dashboard/component/${course.slug}`}>
+                <Link href={`/courses/${course.slug}`}>
                   <div className="group rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden cursor-pointer hover:border-blue-500/25 transition-all duration-300 hover:-translate-y-1">
                     {/* Thumbnail */}
                     <div className="relative aspect-video overflow-hidden bg-slate-800">
@@ -78,6 +112,7 @@ export default function CoursesPage() {
                         <img
                           src={course.thumbnail}
                           alt={course.title}
+                          onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />

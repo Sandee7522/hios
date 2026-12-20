@@ -234,6 +234,8 @@ export default function AllCategory() {
             <img
               src={previewIcon}
               alt="Category icon preview"
+              loading="lazy"
+              onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
               className="w-full h-full object-contain rounded-lg"
             />
           </div>

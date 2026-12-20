@@ -6,11 +6,10 @@ import WhyChooseUs from '@/components/landing/WhyChooseUs'
 import Impact from '@/components/landing/Impact'
 import Testimonials from '@/components/landing/Testimonials'
 import CallToAction from '@/components/landing/CallToAction'
-import Footer from '@/components/landing/Footer'
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
+    <div className="velhu-shell text-foreground">
       <Navbar />
       <main>
         <Hero />

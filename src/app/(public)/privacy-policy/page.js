@@ -3,8 +3,8 @@ import LegalHeader from "@/components/legal/LegalHeader";
 import LegalSection from "@/components/legal/LegalSection";
 
 export const metadata = {
-    title: 'Privacy Policy | SARKAR CAREER ACADEMY',
-    description: 'Privacy Policy for SARKAR CAREER ACADEMY',
+    title: 'Privacy Policy | VELHU',
+    description: 'Privacy Policy for VELHU',
 }
 
 export default function PrivacyPolicy() {
@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
 
             <LegalSection>
                 <p>
-                    At SARKAR CAREER ACADEMY ("we," "our," or "us"), we are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our educational platform.
+                    At VELHU ("we," "our," or "us"), we are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
                 </p>
                 <p>
                     Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the site.
@@ -67,12 +67,10 @@ export default function PrivacyPolicy() {
             <LegalSection title="6. Contact Us">
                 <p>If you have questions or comments about this Privacy Policy, please contact us at:</p>
                 <div className="mt-4 p-4 bg-white/5 rounded-lg border border-white/10">
-                    <p className="font-semibold text-white">SARKAR CAREER ACADEMY</p>
-                    <p>123 Education Lane, Knowledge City</p>
-                    <p>Bangalore - 560001</p>
-                    <p>Email: <a href="mailto:privacy@sarkarcareer.com" className="text-blue-400 hover:underline">privacy@sarkarcareer.com</a></p>
-                    <p>Phone: +91 8805667100</p>
-                    <p>+91 8380066963</p>
+                    <p className="font-semibold text-white">VELHU</p>
+                    <p>Noida, Delhi NCR</p>
+                    <p>Email: <a href="mailto:velhusupport@gmail.com" className="text-blue-400 hover:underline">velhusupport@gmail.com</a></p>
+                    <p>Phone: +91 83684 27931</p>
 
                 </div>
             </LegalSection>

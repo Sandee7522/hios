@@ -63,6 +63,8 @@ export default function GetCourseBySlug() {
         <img
           src={course.thumbnail}
           alt={course.title}
+          loading="lazy"
+          onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
           className="w-full h-72 object-cover rounded-xl mb-6"
         />
       )}
@@ -160,7 +162,7 @@ export default function GetCourseBySlug() {
           </p>
         )}
 
-        <button className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
+        <button type="button" className="btn-accent mt-4 w-full">
           Enroll Now
         </button>
       </div>

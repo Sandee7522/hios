@@ -1,210 +1,212 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { BookOpen } from 'lucide-react'
-import Link from 'next/link'
-import { useEffect, useState, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
-import { GET_ALL_CATEGORY } from '@/app/dashboard/utils/api'
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Award, Clock3, Search, Signal } from "lucide-react";
+import { GET_ALL_COURSES } from "@/app/dashboard/utils/api";
+import CourseImage from "./CourseImage";
+
+const levelLabels = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
 
 export default function Programs() {
-  const router = useRouter()
+  const [courses, setCourses] = useState([]);
+  const [activeTab, setActiveTab] = useState("All");
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const [programs, setPrograms] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState('categories')
-
-  // =============================
-  // 🔍 Debug logger (dev only)
-  // =============================
-  const debug = (...args) => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('[Programs]', ...args)
-    }
-  }
-
-  // =============================
-  // 📦 Fetch categories (safe)
-  // =============================
-  const fetchCategories = useCallback(async () => {
+  const fetchCourses = useCallback(async () => {
+    setLoading(true);
+    setError("");
     try {
-      debug('Fetching categories...')
-
-      const res = await fetch(GET_ALL_CATEGORY, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+      const response = await fetch(GET_ALL_COURSES, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          search: '',
+          search: "",
           page: 1,
-          pageSize: 10,
-          sort: 'desc',
-          sortBy: 'created_at',
-          isActive: true
-        })
-      })
-
-      if (!res.ok) {
-        throw new Error(`HTTP error: ${res.status}`)
+          pageSize: 100,
+          sort: "desc",
+          sortBy: "created_at",
+          isPublished: true,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || data?.status !== 200) {
+        throw new Error(data?.message || "Failed to load courses.");
       }
-
-      const data = await res.json()
-
-      debug('Category response:', data)
-
-      if (data?.status === 200) {
-        const list = data?.data?.data || []
-        setPrograms(Array.isArray(list) ? list : [])
-      } else {
-        console.warn('⚠️ Unexpected category response', data)
-        setPrograms([])
-      }
-    } catch (error) {
-      console.error('❌ Category fetch error:', error)
-      setPrograms([])
+      const courseList =
+        data?.data?.data ||
+        data?.data ||
+        [];
+      setCourses(Array.isArray(courseList) ? courseList : []);
+    } catch (fetchError) {
+      setError(fetchError?.message || "Failed to load courses.");
+      setCourses([]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [])
+  }, []);
 
-  // =============================
-  // 🔄 Handle tab change
-  // =============================
-  const handleTabChange = (tab) => {
-    debug('Tab changed:', tab)
-
-    if (tab === 'courses') {
-      debug('Redirecting to register page from Published Courses tab')
-      router.push('/register')
-      return
-    }
-
-    setActiveTab(tab)
-  }
-
-  // =============================
-  // 🚀 Initial load
-  // =============================
   useEffect(() => {
-    fetchCategories()
-  }, [fetchCategories])
+    fetchCourses();
+  }, [fetchCourses]);
+
+  const tabs = useMemo(() => {
+    const categoryNames = courses
+      .map((course) => course.categoryId?.name)
+      .filter(Boolean);
+    return ["All", ...Array.from(new Set(categoryNames))];
+  }, [courses]);
+
+  const visibleCourses = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return courses.filter((course) => {
+      const categoryName = course.categoryId?.name || "";
+      const matchesTab = activeTab === "All" || categoryName === activeTab;
+      const searchable = `${course.title || ""} ${course.description || ""} ${course.shortDescription || ""} ${categoryName} ${(course.tags || []).join(" ")}`.toLowerCase();
+      return matchesTab && (!normalizedQuery || searchable.includes(normalizedQuery));
+    });
+  }, [activeTab, courses, query]);
 
   return (
-    <section id="programs" className="py-20 md:py-32 bg-[#020617] relative">
-      <div className="absolute top-0 right-0 -z-10 w-150 h-150 bg-blue-900/5 rounded-full blur-[100px]" />
-
-      <div className="container mx-auto px-4 md:px-6">
-        {/* ================= Header ================= */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
-              Popular Programs
-            </h2>
-            <p className="text-slate-400 text-lg font-light">
-              Discover our most sought-after courses designed to build strong careers.
-            </p>
-          </motion.div>
+    <section id="programs" className="section-shell">
+      <div className="mx-auto max-w-[1380px] px-5 md:px-8">
+        <div id="categories" className="mb-8">
+          <span className="section-index">03 / Courses</span>
+          <h2 className="mt-4 text-4xl font-black tracking-[-0.045em] text-white md:text-6xl">
+            Explore VELHU programs.
+          </h2>
         </div>
 
-        {/* ================= Tabs ================= */}
-        <div className="flex justify-center gap-4 mb-12">
-          <button
-            onClick={() => handleTabChange('categories')}
-            className={`px-6 py-2 rounded-lg font-medium transition-all ${
-              activeTab === 'categories'
-                ? 'bg-blue-600 text-white'
-                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-            }`}
-          >
-            Categories
-          </button>
-
-          <button
-            onClick={() => handleTabChange('courses')}
-            className="px-6 py-2 rounded-lg font-medium transition-all bg-slate-800 text-slate-400 hover:bg-slate-700"
-          >
-            Published Courses
-          </button>
-        </div>
-
-        {/* ================= Loading ================= */}
-        {loading ? (
-          <div className="text-center text-white">
-            Loading categories...
-          </div>
-        ) : programs.length === 0 ? (
-          <div className="text-center text-slate-400 py-12">
-            No categories available.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {programs.map((program, index) => (
-              <motion.div
-                key={program._id || index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+        <div className="glass-card mb-8 flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
+          <label className="relative flex-1">
+            <span className="sr-only">Search courses</span>
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-100/70" size={18} />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              disabled={loading || Boolean(error)}
+              placeholder="Search courses, skills, or format"
+              className="h-12 w-full rounded-full border border-white/15 bg-white/[0.07] pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-300/55 focus:border-blue-300/70 focus:ring-2 focus:ring-blue-400/30"
+            />
+          </label>
+          <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Course category filters">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                onClick={() => setActiveTab(tab)}
+                className={`btn-tab ${activeTab === tab ? "active" : ""}`}
               >
-                <Card className="h-full bg-[#0f172a]/50 border-white/5 hover:border-blue-500/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] group backdrop-blur-sm">
-                  <CardHeader>
-                    <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-blue-900/50 to-slate-900 border border-white/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <div className="text-blue-400 group-hover:text-blue-300 transition-colors">
-                        {program.icon ? (
-                          <img
-                            src={program.icon}
-                            alt={program.name}
-                            className="h-10 w-10 object-contain"
-                            onError={() => debug('Icon failed:', program.icon)}
-                          />
-                        ) : (
-                          <BookOpen className="h-10 w-10" />
-                        )}
-                      </div>
-                    </div>
-
-                    <CardTitle className="text-xl text-white group-hover:text-blue-300 transition-colors">
-                      {program.name}
-                    </CardTitle>
-                  </CardHeader>
-
-                  <CardContent>
-                    <CardDescription className="text-base mb-6 text-slate-400 leading-relaxed">
-                      {program.description || 'No description available'}
-                    </CardDescription>
-                  </CardContent>
-
-                  <CardFooter>
-                    <Link href={`/register?category=${program.slug}`} className="w-full">
-                      <Button
-                        variant="outline"
-                        className="w-full border-blue-900/30 text-blue-400 hover:bg-blue-600 hover:text-white hover:border-blue-500 transition-all duration-300 bg-transparent"
-                      >
-                        Learn More
-                      </Button>
-                    </Link>
-                  </CardFooter>
-                </Card>
-              </motion.div>
+                {tab === "Free" ? "Free Webinars" : tab}
+              </button>
             ))}
           </div>
+        </div>
+
+        {loading ? (
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading courses">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="glass-card h-[520px] animate-pulse p-3">
+                <div className="h-52 rounded-[12px] bg-white/[0.08]" />
+                <div className="mt-5 h-3 w-24 rounded-full bg-white/[0.08]" />
+                <div className="mt-4 h-7 w-4/5 rounded-full bg-white/[0.10]" />
+                <div className="mt-5 h-3 w-full rounded-full bg-white/[0.07]" />
+                <div className="mt-3 h-3 w-11/12 rounded-full bg-white/[0.07]" />
+                <div className="mt-8 h-11 w-full rounded-full bg-white/[0.08]" />
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div className="glass-card py-12 text-center">
+            <p className="text-slate-100">Unable to load courses.</p>
+            <p className="mt-2 text-sm text-slate-300/70">{error}</p>
+            <button type="button" onClick={fetchCourses} className="btn-glass mt-5">
+              Retry
+            </button>
+          </div>
+        ) : visibleCourses.length === 0 ? (
+          <div className="glass-card py-12 text-center text-slate-200/70">
+            {courses.length === 0 ? "No courses available right now." : "No matching courses found."}
+          </div>
+        ) : (
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visibleCourses.map((course, index) => {
+              const categoryName = course.categoryId?.name || "Course";
+              const level = levelLabels[course.level] || course.level || "All Levels";
+              const isFree = Number(course.totalFee || course.price || 0) === 0;
+              return (
+                <article key={course._id} className="glass-card flex h-full min-h-[520px] flex-col overflow-hidden p-3">
+                  <div className="relative">
+                    <CourseImage
+                      src={course.thumbnail || ""}
+                      alt={`VELHU ${course.title} course and practical learning preview`}
+                      className="h-52 w-full rounded-[12px] object-cover"
+                      fallbackLabel={`${course.title} course preview`}
+                    />
+                    <span className={`glass-pill absolute left-3 top-3 px-3 py-1.5 text-[10px] font-black tracking-[0.10em] ${isFree ? "border-emerald-200/40 bg-emerald-300/15 text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,.25)]" : "text-white"}`}>
+                      {isFree ? "FREE • CERTIFICATE" : "VELHU COURSE"}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-blue-100/65">
+                      {String(index + 1).padStart(2, "0")} / {categoryName.toUpperCase()}
+                    </span>
+                    <h3 className="mt-3 text-xl font-bold text-white">{course.title}</h3>
+                    <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-200/72">
+                      {course.shortDescription || course.description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200/75">
+                      <span className="glass-pill flex items-center gap-1.5 px-3 py-2">
+                        <Signal size={13} />{level}
+                      </span>
+                      {course.duration?.hours ? (
+                        <span className="glass-pill flex items-center gap-1.5 px-3 py-2">
+                          <Clock3 size={13} />{course.duration.hours} hours
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+                      <Link href={`/courses/${course.slug}`} className="btn-accent">
+                        {isFree ? "Register Free" : "Enroll Now"} <ArrowRight size={16} />
+                      </Link>
+                      <Link href={`/courses/${course.slug}`} className="btn-glass">
+                        View Syllabus
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         )}
+
+        <div className="glass-card mt-8 grid gap-6 overflow-hidden p-6 md:grid-cols-[1.05fr_.95fr] md:items-center md:p-8">
+          <div>
+            <span className="glass-pill inline-flex items-center gap-2 px-3 py-2 text-xs font-bold text-blue-100">
+              <Award size={16} />VELHU CERTIFICATE
+            </span>
+            <h3 className="mt-4 text-3xl font-black text-white">Industry-Recognized Completion Certificates</h3>
+            <p className="mt-3 max-w-xl leading-7 text-slate-200/72">
+              Complete projects, assessments, and mentor checkpoints to earn a certificate that validates practical skills.
+            </p>
+          </div>
+          <div className="relative mx-auto w-full max-w-md rounded-[18px] border border-white/25 bg-gradient-to-br from-white/[0.14] to-blue-300/[0.06] p-6 text-center shadow-[0_20px_50px_rgba(2,6,23,.38)]">
+            <div className="mx-auto grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 font-black text-white">V</div>
+            <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-blue-100/70">CERTIFICATE OF COMPLETION</p>
+            <p className="mt-3 text-lg font-bold text-white">VELHU Learner</p>
+            <p className="mt-2 text-sm text-slate-200/70">Course Completion &amp; Practical Project</p>
+          </div>
+        </div>
       </div>
     </section>
-  )
+  );
 }

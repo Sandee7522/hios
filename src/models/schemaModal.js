@@ -454,7 +454,7 @@ const InstructorApplicationSchema = new mongoose.Schema(
     credentials: {
       education: { type: String },
       certifications: [{ type: String }],
-      portfolio: { type: String }
+      profileUrl: { type: String }
     },
     motivation: { type: String },
     sampleCourseIdea: {
@@ -521,19 +521,16 @@ const QuizSchema = new mongoose.Schema({
 
 QuizSchema.index({courseId:1,created_at:-1});
 QuizSchema.index({lessonId:1,created_at:-1});
-QuizSchema.index({userId:1});
 QuizSchema.index({type:1});
-QuizSchema.index({tags:1});
 
 QuizSchema.virtual("hasCorrectAnswer").get(function(){if(this.type!=="mcq") return null; return this.options.some(o=>o.isCorrect);});
 
-QuizSchema.pre("save",function(next){
+QuizSchema.pre("save", function () {
   if(this.type==="mcq"){
-    if(this.options.length!==4) return next(new Error("MCQ must have exactly 4 options"));
+    if(this.options.length!==4) throw new Error("MCQ must have exactly 4 options");
     const correct=this.options.filter(o=>o.isCorrect);
-    if(correct.length!==1) return next(new Error("MCQ must have exactly 1 correct answer"));
+    if(correct.length!==1) throw new Error("MCQ must have exactly 1 correct answer");
   }
-  next();
 });
 
 
@@ -552,7 +549,6 @@ const QuizAttemptSchema=new mongoose.Schema({
 );
 
 QuizAttemptSchema.index({questionId:1,created_at:-1});
-QuizAttemptSchema.index({userId:1});
 QuizAttemptSchema.index({isInstructorAnswer:1});
 
 QuizAttemptSchema.post("save",async function(){

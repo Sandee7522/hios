@@ -22,6 +22,10 @@ export default function AuthPage() {
 function AuthPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const redirectTo = searchParams.get('redirect');
+  const safeRedirect = redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')
+    ? redirectTo
+    : '/dashboard';
   const [isSignUp, setIsSignUp] = useState(false);
 
   // Open Sign Up panel if redirected from /register
@@ -105,12 +109,12 @@ function AuthPageContent() {
       };
       if (!token || !role) throw new Error('Invalid server response');
       setAuthData(token, role, user);
-      setTimeout(() => router.push('/dashboard'), 100);
+      setTimeout(() => router.push(safeRedirect), 100);
     } catch (err) {
       setLoginError(err.message);
       setLoginLoading(false);
     }
-  }, [loginEmail, loginPassword, router]);
+  }, [loginEmail, loginPassword, router, safeRedirect]);
 
   /* ============ VERIFY ADMIN LOGIN OTP ============ */
   const handleAdminOtpVerify = useCallback(async (e) => {
@@ -136,12 +140,12 @@ function AuthPageContent() {
       if (!token) throw new Error('Verification failed');
 
       setAuthData(token, role, { _id: user?.id, id: user?.id, name: user?.name, email: user?.email });
-      setTimeout(() => router.push('/dashboard'), 100);
+      setTimeout(() => router.push(safeRedirect), 100);
     } catch (err) {
       setAdminOtpError(err.message);
       setAdminOtpLoading(false);
     }
-  }, [adminOtpValues, adminOtpEmail, router]);
+  }, [adminOtpValues, adminOtpEmail, router, safeRedirect]);
 
   /* ============ RESEND ADMIN LOGIN OTP ============ */
   const handleAdminResendOtp = useCallback(async () => {
@@ -215,12 +219,12 @@ function AuthPageContent() {
       if (!token) throw new Error('Verification failed');
 
       setAuthData(token, role, { _id: user?.id, id: user?.id, name: user?.name, email: user?.email });
-      setTimeout(() => router.push('/dashboard'), 100);
+      setTimeout(() => router.push(safeRedirect), 100);
     } catch (err) {
       setOtpError(err.message);
       setOtpLoading(false);
     }
-  }, [otpValues, otpEmail, router]);
+  }, [otpValues, otpEmail, router, safeRedirect]);
 
   /* ============ RESEND OTP ============ */
   const handleResendOtp = useCallback(async () => {
@@ -275,11 +279,11 @@ function AuthPageContent() {
             animate={{ y: isSignUp ? -8 : 0 }}
             transition={{ duration: 0.6, ease: 'easeInOut' }}
           >
-            <img src="/coaching.png" alt="SARKAR CAREER ACADEMY" className="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learners collaborating in an online learning classroom" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
           </motion.div>
 
-          <p className="text-cyan-400/60 text-sm tracking-wider uppercase mb-1">SARKAR CAREER </p>
-          <h2 className="text-2xl font-bold text-white tracking-wide">ACADEMY</h2>
+          <p className="text-cyan-400/60 text-sm tracking-wider uppercase mb-1">VELHU</p>
+          <h2 className="text-2xl font-bold text-white tracking-wide">LEARN. BUILD. GROW.</h2>
           <div className="mt-6 w-20 h-px bg-linear-to-r from-transparent via-cyan-500/40 to-transparent" />
 
           {/* Dynamic text based on panel */}
@@ -326,7 +330,7 @@ function AuthPageContent() {
                       {loginError && <ErrorBox message={loginError} />}
 
                       <form onSubmit={handleLogin} className="space-y-5">
-                        <InputField label="Email Address" type="email" value={loginEmail} onChange={setLoginEmail} placeholder="careeracademy1995@gmail.com" />
+                        <InputField label="Email Address" type="email" value={loginEmail} onChange={setLoginEmail} placeholder="velhusupport@gmail.com" />
                         <PasswordField label="Password" value={loginPassword} onChange={setLoginPassword} show={showLoginPw} toggleShow={() => setShowLoginPw(!showLoginPw)} />
 
                         <div className="flex justify-end">
@@ -408,7 +412,7 @@ function AuthPageContent() {
 
                       <form onSubmit={handleRegister} className="space-y-5">
                         <InputField label="Full Name" type="text" value={regName} onChange={setRegName} placeholder="Your name" />
-                        <InputField label="Email Address" type="email" value={regEmail} onChange={setRegEmail} placeholder="careeracademy1995@gmail.com" />
+                        <InputField label="Email Address" type="email" value={regEmail} onChange={setRegEmail} placeholder="velhusupport@gmail.com" />
                         <PasswordField label="Password" value={regPassword} onChange={setRegPassword} show={showRegPw} toggleShow={() => setShowRegPw(!showRegPw)} minLength={6} placeholder="Min 6 characters" />
                         <SubmitButton loading={regLoading} text="Create Account" loadingText="Sending OTP..." />
                       </form>
@@ -474,11 +478,11 @@ function MobileLogo() {
   return (
     <div className="lg:hidden flex items-center gap-3 mb-7 justify-center">
       <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-800/30">
-        <img src="/coaching.png" alt="SARKAR CAREER ACADEMY" className="w-full h-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learner joining a structured online course" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
       </div>
       <div>
-        <p className="text-cyan-400/60 text-[10px] tracking-wider uppercase">SARKAR CAREER</p>
-        <p className="text-white font-bold text-sm">ACADEMY</p>
+        <p className="text-cyan-400/60 text-[10px] tracking-wider uppercase">VELHU</p>
+        <p className="text-white font-bold text-sm">LEARN. BUILD. GROW.</p>
       </div>
     </div>
   );

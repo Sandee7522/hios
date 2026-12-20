@@ -196,7 +196,7 @@ export default function AllCourses() {
             className="cursor-zoom-in rounded-md shadow-[0_8px_20px_rgba(30,41,59,0.45)] hover:shadow-[0_10px_24px_rgba(30,41,59,0.6)] transition"
             title="Preview thumbnail"
           >
-            <img src={course.thumbnail} alt="" className="w-12 h-8 rounded object-cover border border-indigo-900/60" />
+            <img src={course.thumbnail} alt={`VELHU ${course.title || "course"} thumbnail`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="w-12 h-8 rounded object-cover border border-indigo-900/60" />
           </button>
         ) : (
           <span className="text-slate-600">—</span>
@@ -312,7 +312,9 @@ export default function AllCourses() {
             </button>
             <img
               src={previewImage}
-              alt="Course thumbnail preview"
+              alt="VELHU course thumbnail preview"
+              loading="lazy"
+              onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
               className="w-full h-full object-contain rounded-lg"
             />
           </div>

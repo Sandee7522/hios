@@ -250,7 +250,7 @@ export default function ProfilePage() {
                 onClick={() => editing && fileRef.current?.click()}
               >
                 {profileImage ? (
-                  <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
+                  <img src={profileImage} alt="VELHU learner profile portrait" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-blue-400 bg-blue-500/10">
                     {userName.charAt(0).toUpperCase()}
@@ -335,7 +335,7 @@ export default function ProfilePage() {
               <Section title="Personal Information">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Field label="Username" value={form.username} onChange={(v) => handleChange("username", v)} placeholder="johndoe" />
-                  <Field label="Phone" value={form.phone} onChange={(v) => handleChange("phone", v)} placeholder="+91 8380066963" />
+                  <Field label="Phone" value={form.phone} onChange={(v) => handleChange("phone", v)} placeholder="+91 83684 27931" />
                   <Field label="Date of Birth" value={form.dateOfBirth} onChange={(v) => handleChange("dateOfBirth", v)} type="date" />
                   <div>
                     <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Gender</label>

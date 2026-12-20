@@ -82,6 +82,8 @@ export default function MyCoursesPage() {
                       <img
                         src={course.thumbnail}
                         alt={course.title}
+                        loading="lazy"
+                        onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       {/* Payment status badge */}

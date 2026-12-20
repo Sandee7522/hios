@@ -141,10 +141,10 @@ export default function ForgotPasswordPage() {
             <div className="w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px]" />
           </div>
           <div className="relative w-52 h-52 rounded-2xl overflow-hidden mb-6 shadow-xl shadow-cyan-900/20 border border-cyan-800/20">
-            <img src="/coaching.png" alt="SARKAR CAREER ACADEMY" className="w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learner securely recovering course account access" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
           </div>
-          <p className="text-cyan-400/60 text-sm tracking-wider uppercase mb-1">SARKAR CAREER</p>
-          <h2 className="text-2xl font-bold text-white tracking-wide">ACADEMY</h2>
+          <p className="text-cyan-400/60 text-sm tracking-wider uppercase mb-1">VELHU</p>
+          <h2 className="text-2xl font-bold text-white tracking-wide">LEARN. BUILD. GROW.</h2>
           <div className="mt-6 w-20 h-px bg-linear-to-r from-transparent via-cyan-500/40 to-transparent" />
           <p className="mt-4 text-cyan-700/80 text-xs text-center max-w-55 leading-relaxed">
             Reset your password securely
@@ -156,11 +156,11 @@ export default function ForgotPasswordPage() {
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-3 mb-7 justify-center">
             <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-800/30">
-              <img src="/coaching.png" alt="SARKAR CAREER ACADEMY" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learner securely recovering course account access" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
             </div>
             <div>
-              <p className="text-cyan-400/60 text-[10px] tracking-wider uppercase">SARKAR CAREER</p>
-              <p className="text-white font-bold text-sm">ACADEMY</p>
+              <p className="text-cyan-400/60 text-[10px] tracking-wider uppercase">VELHU</p>
+              <p className="text-white font-bold text-sm">LEARN. BUILD. GROW.</p>
             </div>
           </div>
 
@@ -180,7 +180,7 @@ export default function ForgotPasswordPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="careeracademy1995@gmail.com"
+                      placeholder="velhusupport@gmail.com"
                       required
                       className="w-full px-4 py-3 rounded-xl bg-white/5 border border-cyan-900/30 text-white text-sm placeholder-slate-600 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all"
                     />

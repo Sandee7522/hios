@@ -454,7 +454,7 @@ const InstructorApplicationSchema = new mongoose.Schema(
     credentials: {
       education: { type: String },
       certifications: [{ type: String }],
-      portfolio: { type: String }
+      profileUrl: { type: String }
     },
     motivation: { type: String },
     sampleCourseIdea: {

@@ -1,82 +1,45 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { Users, BookOpen, Settings, Layout, Briefcase, Clock } from 'lucide-react'
+import { Award, Briefcase, CalendarCheck, MessageCircleMore, Presentation, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function WhyChooseUs() {
-    const features = [
-        {
-            title: "Expert Faculty",
-            description: "Learn from experienced professionals and industry experts.",
-            icon: <Users className="h-6 w-6" />
-        },
-        {
-            title: "Industry Focus",
-            description: "Curriculum designed to meet current industry demands.",
-            icon: <Briefcase className="h-6 w-6" />
-        },
-        {
-            title: "Practical Training",
-            description: "Hands-on approach with real-world projects and labs.",
-            icon: <Settings className="h-6 w-6" />
-        },
-        {
-            title: "Modern Environment",
-            description: "State-of-the-art facilities for an optimal learning experience.",
-            icon: <Layout className="h-6 w-6" />
-        },
-        {
-            title: "Career Support",
-            description: "Dedicated guidance for placements and career growth.",
-            icon: <BookOpen className="h-6 w-6" />
-        },
-        {
-            title: "Flexible Learning",
-            description: "Weekend and evening batches for working professionals.",
-            icon: <Clock className="h-6 w-6" />
-        }
-    ]
-
-    return (
-        <section id="why-us" className="py-20 md:py-32 bg-[#020617] relative">
-            <div className="absolute bottom-0 left-0 -z-10 w-[500px] h-[500px] bg-cyan-900/10 rounded-full blur-[100px]" />
-
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="text-center max-w-2xl mx-auto mb-16">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">Why Choose Us</h2>
-                        <p className="text-slate-400 text-lg font-light">
-                            We provide a comprehensive learning ecosystem designed to help you succeed.
-                        </p>
-                    </motion.div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {features.map((feature, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="bg-[#0f172a]/40 p-8 rounded-2xl border border-white/5 hover:border-blue-500/30 transition-all duration-300 hover:shadow-[0_0_25px_rgba(59,130,246,0.1)] group backdrop-blur-sm"
-                        >
-                            <div className="w-14 h-14 rounded-xl bg-blue-900/20 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform duration-300 border border-blue-500/10">
-                                {feature.icon}
-                            </div>
-                            <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-blue-300 transition-colors">{feature.title}</h3>
-                            <p className="text-slate-400 leading-relaxed">
-                                {feature.description}
-                            </p>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    )
+  const features = [
+    ["Live Interactive Mentorship", "Learn directly with experienced instructors in live sessions.", Presentation],
+    ["Hands-On Real-World Projects", "Build practical work that demonstrates your skills.", Briefcase],
+    ["Doubt Solving & Community", "Get peer support and clear doubts faster.", MessageCircleMore],
+    ["Resume & Interview Guidance", "Prepare for applications and professional interviews.", Award],
+    ["Flexible Live + Recorded Access", "Learn on schedule with live and recorded sessions.", CalendarCheck],
+    ["Verified Certificate", "Earn a completion certificate for your portfolio.", Award],
+  ];
+  return (
+    <section id="why-us" className="section-shell">
+      <div className="mx-auto max-w-[1380px] px-5 md:px-8">
+        <div className="mb-10 text-center">
+          <span className="section-index">04 / Why VELHU</span>
+          <h2 className="mt-4 text-4xl font-black tracking-[-0.045em] text-white md:text-6xl">Everything you need to keep learning.</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {features.map(([title, copy, Icon]) => (
+            <article key={title} className="glass-card flex items-start gap-4 p-5">
+              <div className="glass-pill grid h-12 w-12 shrink-0 place-items-center text-blue-100"><Icon size={21} /></div>
+              <div>
+                <h3 className="font-bold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-200/70">{copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="glass-card mt-8 flex flex-col gap-6 overflow-hidden p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <span className="glass-pill border-emerald-200/30 bg-emerald-300/10 px-3 py-2 text-xs font-bold text-emerald-100">FREE • CERTIFICATE</span>
+            <h3 className="mt-4 text-2xl font-black text-white md:text-3xl">Join an upcoming Free Webinars with Certificate session</h3>
+            <p className="mt-2 text-slate-200/72">Explore coding, AI tools, and career growth with expert-led live workshops.</p>
+          </div>
+          <Link href="/register" className="btn-accent shrink-0">Register Free <ArrowRight size={17} /></Link>
+        </div>
+      </div>
+    </section>
+  );
 }

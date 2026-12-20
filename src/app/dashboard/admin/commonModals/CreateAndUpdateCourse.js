@@ -215,7 +215,7 @@ const CreateAndUpdateCourse = ({ onClose, onSuccess, initialData }) => {
         <button
           type="button"
           onClick={() => addItem(setter)}
-          style={{ background: "none", border: "none", color: "#3b82f6", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontSize: "12px" }}
+          className="btn-ghost !min-h-8 !px-3 text-xs text-blue-300"
         >
           <IoAddCircleOutline size={16} /> Add
         </button>
@@ -232,7 +232,7 @@ const CreateAndUpdateCourse = ({ onClose, onSuccess, initialData }) => {
             <button
               type="button"
               onClick={() => removeItem(setter, idx)}
-              style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", padding: "0 4px" }}
+              className="btn-ghost !min-h-8 !px-3 text-red-300"
             >
               <IoTrashOutline size={16} />
             </button>
@@ -297,7 +297,7 @@ const CreateAndUpdateCourse = ({ onClose, onSuccess, initialData }) => {
               style={{ padding: "8px", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)", color: "#e2e8f0", fontSize: "13px" }}
             />
             {thumbnailPreview && (
-              <img src={thumbnailPreview} alt="preview" style={{ marginTop: "8px", width: "100px", height: "60px", objectFit: "cover", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.1)" }} />
+              <img src={thumbnailPreview} alt="VELHU course thumbnail preview" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} style={{ marginTop: "8px", width: "100px", height: "60px", objectFit: "cover", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.1)" }} />
             )}
           </div>
 

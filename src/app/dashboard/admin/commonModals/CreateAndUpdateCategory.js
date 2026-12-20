@@ -174,7 +174,9 @@ const CreateCategoryModal = ({ onClose, onSuccess, initialData }) => {
             {iconPreview && (
               <img
                 src={iconPreview}
-                alt="icon-preview"
+                alt="VELHU course category icon preview"
+                loading="lazy"
+                onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
                 style={{
                   marginTop: "8px",
                   width: "60px",

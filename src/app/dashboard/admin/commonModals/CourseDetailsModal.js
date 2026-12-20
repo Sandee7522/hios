@@ -229,7 +229,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
               style={{ padding: "8px", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)", color: "#e2e8f0", fontSize: "13px" }}
             />
             {teacherImgPreview && (
-              <img src={teacherImgPreview} alt="teacher" style={{ marginTop: "8px", width: "80px", height: "80px", objectFit: "cover", borderRadius: "50%", border: "2px solid rgba(139,92,246,0.4)" }} />
+              <img src={teacherImgPreview} alt="VELHU expert mentor portrait preview" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} style={{ marginTop: "8px", width: "80px", height: "80px", objectFit: "cover", borderRadius: "50%", border: "2px solid rgba(139,92,246,0.4)" }} />
             )}
           </div>
 
@@ -243,7 +243,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
           <div className="form-group">
             <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               Syllabus
-              <button type="button" onClick={() => addItem(setSyllabus, { title: "", description: "" })} style={{ background: "none", border: "none", color: "#8b5cf6", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontSize: "12px" }}>
+              <button type="button" onClick={() => addItem(setSyllabus, { title: "", description: "" })} className="btn-ghost !min-h-8 !px-3 !py-1 text-xs text-violet-300">
                 <IoAddCircleOutline size={16} /> Add
               </button>
             </label>
@@ -254,7 +254,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
                   <CustomInput value={item.description} onChange={(v) => setSyllabus((p) => p.map((s, i) => i === idx ? { ...s, description: v } : s))} placeholder="Description" disabled={loading} />
                 </div>
                 {syllabus.length > 1 && (
-                  <button type="button" onClick={() => removeItem(setSyllabus, idx)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", padding: "8px 4px" }}>
+                  <button type="button" onClick={() => removeItem(setSyllabus, idx)} className="btn-ghost !min-h-8 !px-3 text-red-300">
                     <IoTrashOutline size={16} />
                   </button>
                 )}
@@ -266,7 +266,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
           <div className="form-group">
             <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               FAQs
-              <button type="button" onClick={() => addItem(setFaqs, { question: "", answer: "" })} style={{ background: "none", border: "none", color: "#8b5cf6", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontSize: "12px" }}>
+              <button type="button" onClick={() => addItem(setFaqs, { question: "", answer: "" })} className="btn-ghost !min-h-8 !px-3 text-xs text-violet-300">
                 <IoAddCircleOutline size={16} /> Add
               </button>
             </label>
@@ -277,7 +277,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
                   <CustomInput value={item.answer} onChange={(v) => setFaqs((p) => p.map((f, i) => i === idx ? { ...f, answer: v } : f))} placeholder="Answer" disabled={loading} />
                 </div>
                 {faqs.length > 1 && (
-                  <button type="button" onClick={() => removeItem(setFaqs, idx)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", padding: "8px 4px" }}>
+                  <button type="button" onClick={() => removeItem(setFaqs, idx)} className="btn-ghost !min-h-8 !px-3 text-red-300">
                     <IoTrashOutline size={16} />
                   </button>
                 )}
@@ -289,7 +289,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
           <div className="form-group">
             <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               Target Audience
-              <button type="button" onClick={() => addItem(setTargetAudience, "")} style={{ background: "none", border: "none", color: "#8b5cf6", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontSize: "12px" }}>
+              <button type="button" onClick={() => addItem(setTargetAudience, "")} className="btn-ghost !min-h-8 !px-3 text-xs text-violet-300">
                 <IoAddCircleOutline size={16} /> Add
               </button>
             </label>
@@ -297,7 +297,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
               <div key={idx} style={{ display: "flex", gap: "8px", marginTop: idx > 0 ? "6px" : "0" }}>
                 <CustomInput value={item} onChange={(v) => setTargetAudience((p) => p.map((t, i) => i === idx ? v : t))} placeholder={`Audience ${idx + 1}`} disabled={loading} />
                 {targetAudience.length > 1 && (
-                  <button type="button" onClick={() => removeItem(setTargetAudience, idx)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", padding: "0 4px" }}>
+                  <button type="button" onClick={() => removeItem(setTargetAudience, idx)} className="btn-ghost !min-h-8 !px-3 text-red-300">
                     <IoTrashOutline size={16} />
                   </button>
                 )}
@@ -309,7 +309,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
           <div className="form-group">
             <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               Prerequisites
-              <button type="button" onClick={() => addItem(setPrerequisites, "")} style={{ background: "none", border: "none", color: "#8b5cf6", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", fontSize: "12px" }}>
+              <button type="button" onClick={() => addItem(setPrerequisites, "")} className="btn-ghost !min-h-8 !px-3 text-xs text-violet-300">
                 <IoAddCircleOutline size={16} /> Add
               </button>
             </label>
@@ -317,7 +317,7 @@ const CourseDetailsModal = ({ course, onClose, onSuccess }) => {
               <div key={idx} style={{ display: "flex", gap: "8px", marginTop: idx > 0 ? "6px" : "0" }}>
                 <CustomInput value={item} onChange={(v) => setPrerequisites((p) => p.map((pr, i) => i === idx ? v : pr))} placeholder={`Prerequisite ${idx + 1}`} disabled={loading} />
                 {prerequisites.length > 1 && (
-                  <button type="button" onClick={() => removeItem(setPrerequisites, idx)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", padding: "0 4px" }}>
+                  <button type="button" onClick={() => removeItem(setPrerequisites, idx)} className="btn-ghost !min-h-8 !px-3 text-red-300">
                     <IoTrashOutline size={16} />
                   </button>
                 )}

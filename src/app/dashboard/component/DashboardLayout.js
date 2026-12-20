@@ -259,7 +259,7 @@ export default function DashboardLayout({ children, role }) {
 // =============================
 const dropdownBtnStyle = {
   background: "transparent",
-  border: "none",
+  border: "1px solid rgba(255, 255, 255, 0.12)",
   color: "#e2e8f0",
   padding: "0.5rem",
   borderRadius: "6px",

@@ -75,9 +75,9 @@ export default function ModulesSidebar({
             </span>
             <button
               onClick={onClose}
+              className="btn-ghost !min-h-10 !px-3"
               style={{
                 background: "transparent",
-                border: "none",
                 color: "var(--dashboard-text-muted)",
                 cursor: "pointer",
                 display: "flex",
@@ -107,6 +107,7 @@ export default function ModulesSidebar({
                     {/* Module Row */}
                     <button
                       onClick={() => onSelectModule(mod)}
+                      className="btn-ghost"
                       style={{
                         width: "100%",
                         display: "flex",
@@ -116,7 +117,6 @@ export default function ModulesSidebar({
                         background: isActiveModule
                           ? "var(--dashboard-primary-light)"
                           : "transparent",
-                        border: "none",
                         borderBottom: "1px solid var(--dashboard-border)",
                         cursor: "pointer",
                         color: isActiveModule
@@ -203,7 +203,6 @@ export default function ModulesSidebar({
                                   background: isActiveLesson
                                     ? "var(--dashboard-primary-light)"
                                     : "transparent",
-                                  border: "none",
                                   borderBottom:
                                     "1px solid var(--dashboard-border)",
                                   cursor: "pointer",

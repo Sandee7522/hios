@@ -63,6 +63,8 @@ export default function GetCourseBySlug() {
         <img
           src={course.thumbnail}
           alt={course.title}
+          loading="lazy"
+          onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
           className="w-full h-72 object-cover rounded-xl mb-6"
         />
       )}

@@ -8,15 +8,15 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5" aria-label="VELHU home">
-              <span className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/95 shadow-[0_8px_24px_rgba(2,6,23,.28)]">
+              <span className="grid h-24 w-24 place-items-center rounded-full border border-white/20 bg-white/95 shadow-[0_8px_24px_rgba(2,6,23,.28)] md:h-16 md:w-16">
                 <img
                   src="/velhu-logo.avif"
                   alt="VELHU Logo"
-                  width={44}
-                  height={44}
+                  width={156}
+                  height={156}
                   loading="lazy"
                   decoding="async"
-                  className="h-10 w-10 object-contain"
+                  className="h-12 w-12 object-contain md:h-14 md:w-14"
                 />
               </span>
             </Link>
@@ -25,9 +25,9 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-white">Quick Links</h3>
             <div className="mt-5 space-y-3 text-sm text-slate-200/65">
-              <Link className="block hover:text-white" href="/#about">About</Link>
-              <Link className="block hover:text-white" href="/#programs">Courses</Link>
-              <Link className="block hover:text-white" href="/#categories">Categories</Link>
+              <Link className="block hover:text-white" href="/about">About</Link>
+              <Link className="block hover:text-white" href="/courses">Courses</Link>
+              <Link className="block hover:text-white" href="/categories">Categories</Link>
               <Link className="block hover:text-white" href="/#faq">FAQ</Link>
               <Link className="block hover:text-white" href="/login?redirect=%2Fdashboard">Dashboard</Link>
             </div>
@@ -46,7 +46,7 @@ export default function Footer() {
             <h3 className="font-bold text-white">Contact</h3>
             <div className="mt-5 space-y-4 text-sm text-slate-200/65">
               <p className="flex gap-3"><MapPin size={17} className="shrink-0 text-blue-100" />Noida, Delhi NCR</p>
-              <a className="flex gap-3 hover:text-white" href="tel:+918368427931"><Phone size={17} className="shrink-0 text-blue-100" />+91 83684 27931</a>
+              <a className="flex gap-3 hover:text-white" href="tel:+919794403924"><Phone size={17} className="shrink-0 text-blue-100" />+91 97944 03924</a>
               <a className="flex gap-3 hover:text-white" href="mailto:velhusupport@gmail.com"><Mail size={17} className="shrink-0 text-blue-100" />velhusupport@gmail.com</a>
             </div>
           </div>

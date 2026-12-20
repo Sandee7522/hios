@@ -14,7 +14,7 @@ export default function CallToAction() {
           <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-200/75">Choose a course, learn with expert mentors, and build skills you can use in the real world.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/login?redirect=%2Fdashboard%2Fcourses" className="btn-primary">Enroll Now <ArrowRight size={18} /></Link>
-            <a href="mailto:velhusupport@gmail.com" className="btn-glass">Contact Us</a>
+            <Link href="/contact" className="btn-glass">Contact Us</Link>
           </div>
         </div>
       </div>

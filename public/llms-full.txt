@@ -1,0 +1,64 @@
+# VELHU
+
+VELHU Skills is the learning platform at https://skills.vellhu.co for practical, mentor-led online and live courses, project-based learning, live sessions, recorded lessons, and free webinars with certificates.
+
+The parent company website is https://www.vellhu.com/.
+
+## Programs
+
+### Frontend Development
+[https://skills.vellhu.co/courses/frontend-development](https://skills.vellhu.co/courses/frontend-development)
+
+Build responsive, accessible web interfaces with modern frontend technologies, practical exercises, and project work.
+
+### Backend Development
+[https://skills.vellhu.co/courses/backend-development](https://skills.vellhu.co/courses/backend-development)
+
+Learn server-side application development, APIs, databases, authentication, and deployment fundamentals.
+
+### Full Stack Development
+[https://skills.vellhu.co/courses/full-stack-development](https://skills.vellhu.co/courses/full-stack-development)
+
+Study frontend and backend development together, including databases, API integration, testing, and deployment.
+
+### Digital Marketing
+[https://skills.vellhu.co/courses/digital-marketing](https://skills.vellhu.co/courses/digital-marketing)
+
+Explore digital strategy, search marketing, social media, content marketing, campaign analysis, and practical analytics.
+
+### Free Webinars with Certificate
+[https://skills.vellhu.co/courses/free-webinars-with-certificate](https://skills.vellhu.co/courses/free-webinars-with-certificate)
+
+Join mentor-led introductory webinars covering relevant technology and digital skills. Eligible attendees receive participation certificates.
+
+## Learning and Enrollment
+
+Course details and syllabus information are publicly available. Login is required before purchasing or enrolling so VELHU can securely create and track an enrollment.
+
+## Frequently Asked Questions
+
+- Course details and syllabus breakdowns can be reviewed before creating an account or enrolling.
+- Login is required at enrollment or checkout.
+- Learning formats may include live sessions, recorded lessons, practical exercises, and mentor support.
+- Eligible paid courses provide a completion certificate after required coursework and assessments.
+- Free webinars provide participation certificates.
+- Enrolled learners can track progress in the VELHU dashboard.
+- Beginner courses generally require basic computer literacy and a willingness to practice.
+- Course-specific software or technical prerequisites are listed on the course details page.
+
+## Key Pages
+
+- [Home](https://skills.vellhu.co/)
+- [Courses](https://skills.vellhu.co/#programs)
+- [About](https://skills.vellhu.co/#about)
+- [FAQ](https://skills.vellhu.co/#faq)
+- [Contact](https://skills.vellhu.co/#contact)
+- [Privacy Policy](https://skills.vellhu.co/privacy-policy)
+- [Terms of Service](https://skills.vellhu.co/terms-of-service)
+- [VELHU Parent Company](https://www.vellhu.com/)
+
+## Contact
+
+Location: Noida, Delhi NCR
+Phone: +91 97944 03924
+Email: velhusupport@gmail.com

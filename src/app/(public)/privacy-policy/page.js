@@ -70,7 +70,7 @@ export default function PrivacyPolicy() {
                     <p className="font-semibold text-white">VELHU</p>
                     <p>Noida, Delhi NCR</p>
                     <p>Email: <a href="mailto:velhusupport@gmail.com" className="text-blue-400 hover:underline">velhusupport@gmail.com</a></p>
-                    <p>Phone: +91 83684 27931</p>
+                    <p>Phone: +91 97944 03924</p>
 
                 </div>
             </LegalSection>

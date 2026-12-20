@@ -5,6 +5,7 @@ import Programs from '@/components/landing/Programs'
 import WhyChooseUs from '@/components/landing/WhyChooseUs'
 import Impact from '@/components/landing/Impact'
 import Testimonials from '@/components/landing/Testimonials'
+import FaqSection from '@/components/landing/FaqSection'
 import CallToAction from '@/components/landing/CallToAction'
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <WhyChooseUs />
         <Impact />
         <Testimonials />
+        <FaqSection />
         <CallToAction />
       </main>
     </div>

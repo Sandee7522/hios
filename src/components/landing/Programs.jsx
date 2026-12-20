@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, Award, Clock3, Search, Signal } from "lucide-react";
 import { GET_ALL_COURSES } from "@/app/dashboard/utils/api";
 import CourseImage from "./CourseImage";
+import ScrollReveal from "@/components/common/ScrollReveal";
+import TiltCard3D from "@/components/common/TiltCard3D";
 
 const levelLabels = {
   beginner: "Beginner",
@@ -77,7 +79,6 @@ export default function Programs() {
     <section id="programs" className="section-shell">
       <div className="mx-auto max-w-[1380px] px-5 md:px-8">
         <div id="categories" className="mb-8">
-          <span className="section-index">03 / Courses</span>
           <h2 className="mt-4 text-4xl font-black tracking-[-0.045em] text-white md:text-6xl">
             Explore VELHU programs.
           </h2>
@@ -97,6 +98,15 @@ export default function Programs() {
             />
           </label>
           <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Course category filters">
+            {(query.trim() || activeTab !== "All") && (
+              <button
+                type="button"
+                onClick={() => { setQuery(""); setActiveTab("All"); }}
+                className="btn-ghost shrink-0"
+              >
+                Clear Filters
+              </button>
+            )}
             {tabs.map((tab) => (
               <button
                 key={tab}
@@ -144,46 +154,50 @@ export default function Programs() {
               const level = levelLabels[course.level] || course.level || "All Levels";
               const isFree = Number(course.totalFee || course.price || 0) === 0;
               return (
-                <article key={course._id} className="glass-card flex h-full min-h-[520px] flex-col overflow-hidden p-3">
-                  <div className="relative">
-                    <CourseImage
-                      src={course.thumbnail || ""}
-                      alt={`VELHU ${course.title} course and practical learning preview`}
-                      className="h-52 w-full rounded-[12px] object-cover"
-                      fallbackLabel={`${course.title} course preview`}
-                    />
-                    <span className={`glass-pill absolute left-3 top-3 px-3 py-1.5 text-[10px] font-black tracking-[0.10em] ${isFree ? "border-emerald-200/40 bg-emerald-300/15 text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,.25)]" : "text-white"}`}>
-                      {isFree ? "FREE • CERTIFICATE" : "VELHU COURSE"}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-blue-100/65">
-                      {String(index + 1).padStart(2, "0")} / {categoryName.toUpperCase()}
-                    </span>
-                    <h3 className="mt-3 text-xl font-bold text-white">{course.title}</h3>
-                    <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-200/72">
-                      {course.shortDescription || course.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200/75">
-                      <span className="glass-pill flex items-center gap-1.5 px-3 py-2">
-                        <Signal size={13} />{level}
-                      </span>
-                      {course.duration?.hours ? (
-                        <span className="glass-pill flex items-center gap-1.5 px-3 py-2">
-                          <Clock3 size={13} />{course.duration.hours} hours
+                <ScrollReveal key={course._id} delay={(index % 3) * 0.08}>
+                  <TiltCard3D className="relative h-full">
+                    <article className="glass-card flex h-full min-h-[520px] flex-col overflow-hidden p-3">
+                      <div className="relative">
+                        <CourseImage
+                          src={course.thumbnail || ""}
+                          alt={`VELHU ${course.title} course and practical learning preview`}
+                          className="h-52 w-full rounded-[12px] object-cover"
+                          fallbackLabel={`${course.title} course preview`}
+                        />
+                        <span className={`glass-pill absolute left-3 top-3 px-3 py-1.5 text-[10px] font-black tracking-[0.10em] ${isFree ? "border-emerald-200/40 bg-emerald-300/15 text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,.25)]" : "text-white"}`}>
+                          {isFree ? "FREE • CERTIFICATE" : "VELHU COURSE"}
                         </span>
-                      ) : null}
-                    </div>
-                    <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-                      <Link href={`/courses/${course.slug}`} className="btn-accent">
-                        {isFree ? "Register Free" : "Enroll Now"} <ArrowRight size={16} />
-                      </Link>
-                      <Link href={`/courses/${course.slug}`} className="btn-glass">
-                        View Syllabus
-                      </Link>
-                    </div>
-                  </div>
-                </article>
+                      </div>
+                      <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                        <span className="font-mono text-[10px] tracking-[0.16em] text-blue-100/65">
+                          {String(index + 1).padStart(2, "0")} / {categoryName.toUpperCase()}
+                        </span>
+                        <h3 className="mt-3 text-xl font-bold text-white">{course.title}</h3>
+                        <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-200/72">
+                          {course.shortDescription || course.description}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200/75">
+                          <span className="glass-pill flex items-center gap-1.5 px-3 py-2">
+                            <Signal size={13} />{level}
+                          </span>
+                          {course.duration?.hours ? (
+                            <span className="glass-pill flex items-center gap-1.5 px-3 py-2">
+                              <Clock3 size={13} />{course.duration.hours} hours
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+                          <Link href={`/courses/${course.slug}`} className="btn-accent">
+                            {isFree ? "Register Free" : "Enroll Now"} <ArrowRight size={16} />
+                          </Link>
+                          <Link href={`/courses/${course.slug}`} className="btn-glass">
+                            View Syllabus
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  </TiltCard3D>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -199,12 +213,12 @@ export default function Programs() {
               Complete projects, assessments, and mentor checkpoints to earn a certificate that validates practical skills.
             </p>
           </div>
-          <div className="relative mx-auto w-full max-w-md rounded-[18px] border border-white/25 bg-gradient-to-br from-white/[0.14] to-blue-300/[0.06] p-6 text-center shadow-[0_20px_50px_rgba(2,6,23,.38)]">
+          <TiltCard3D className="relative mx-auto w-full max-w-md rounded-[18px] border border-white/25 bg-gradient-to-br from-white/[0.14] to-blue-300/[0.06] p-6 text-center shadow-[0_20px_50px_rgba(2,6,23,.38)]" tilt={5}>
             <div className="mx-auto grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 font-black text-white">V</div>
             <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-blue-100/70">CERTIFICATE OF COMPLETION</p>
             <p className="mt-3 text-lg font-bold text-white">VELHU Learner</p>
             <p className="mt-2 text-sm text-slate-200/70">Course Completion &amp; Practical Project</p>
-          </div>
+          </TiltCard3D>
         </div>
       </div>
     </section>

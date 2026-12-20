@@ -14,8 +14,20 @@ export default function NotFound() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative z-10 text-center"
+        className="relative z-10 max-w-lg px-5 text-center"
       >
+        <span className="mx-auto mb-5 grid h-32 w-32 place-items-center rounded-full border border-white/30 bg-white/95 shadow-[0_12px_32px_rgba(2,6,23,.35)]">
+          <img
+            src="/velhu-logo.avif"
+            alt="VELHU Logo"
+            width={112}
+            height={112}
+            loading="eager"
+            decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-logo.avif"; }}
+            className="h-28 w-28 object-contain"
+          />
+        </span>
         <motion.h1
           initial={{ scale: 0.8 }}
           animate={{ scale: 1 }}

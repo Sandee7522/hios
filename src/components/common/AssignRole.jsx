@@ -8,7 +8,6 @@ import styles from "@/app/dashboard/dashboard.module.css";
 import { requestWithAuth } from "@/app/dashboard/utils/apiClient";
 import { FiUsers } from "react-icons/fi";
 export default function AssignRole({ user, onClose, onSuccess }) {
-  console.log("::::::::::::::::::", user.id);
   const [roles, setRoles] = useState([]);
   const [roleId, setRoleId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -21,13 +20,11 @@ export default function AssignRole({ user, onClose, onSuccess }) {
         method: "GET",
         allowedRoles: ["admin"],
       });
-      console.log("API result:", JSON.stringify(result));
 
       if (result?.data) {
         setRoles(result.data);
       }
     } catch (err) {
-      console.log(err);
     } finally {
       setLoading(false);
     }
@@ -47,21 +44,17 @@ export default function AssignRole({ user, onClose, onSuccess }) {
         user_id: user.id,
         role_id: roleId,
       };
-      console.log("::::::::::::::::::::PAYLOAD:::::::::::::::::", payload);
       const result = await requestWithAuth(ASSIGN_ROLE, {
         method: "POST",
         body: payload,
         allowedRoles: ["admin"],
       });
 
-      console.log("API result:", JSON.stringify(result));
-
       if (result?.status === 200) {
         onSuccess("Role assigned successfully");
         onClose();
       }
     } catch (error) {
-      console.log(error);
     } finally {
       setLoading(false);
     }

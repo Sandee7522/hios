@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Lint audited public components",
+			"type": "shell",
+			"command": "npm run lint -- src/components/landing/Navbar.jsx src/components/landing/Footer.jsx src/components/landing/Hero.jsx \"src/app/(public)/login/page.js\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint audited files only",
+			"type": "shell",
+			"command": "npx eslint src/components/landing/Navbar.jsx src/components/landing/Footer.jsx src/components/landing/Hero.jsx",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint public audit fixes",
+			"type": "shell",
+			"command": "npx eslint src/components/landing/Navbar.jsx src/components/landing/Footer.jsx src/components/landing/Hero.jsx src/components/landing/Programs.jsx",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Full audit build",
+			"type": "shell",
+			"command": "npm run lint && npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "VELHU audit lint build",
+			"type": "shell",
+			"command": "npm run lint; npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

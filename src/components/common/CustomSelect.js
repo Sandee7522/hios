@@ -41,13 +41,12 @@ export default function CustomSelect({
     opt.label.toLowerCase().includes(search.toLowerCase())
   );
 
-  // console.log("filtered option length", filteredOptions);
 
   return (
     <div
       ref={wrapperRef}
       className={`custom-select-comp ${className}`}
-      style={{width}}
+      style={{ width }}
     >
       {label && (
         <label className="custom-select-comp-label">
@@ -68,7 +67,7 @@ export default function CustomSelect({
           ${disabled ? "disabled" : ""}
           ${showError ? "error" : ""}
         `}
-        style={{height}}
+        style={{ height }}
       >
         <span
           className={!selectedOption ? "custom-select-comp-placeholder" : ""}
@@ -90,7 +89,7 @@ export default function CustomSelect({
             />
           )}
 
-          <ul className="custom-select-comp-options" style={{maxHeight:dropdownHeight}}>
+          <ul className="custom-select-comp-options" style={{ maxHeight: dropdownHeight }}>
             {filteredOptions.length === 0 && (
               <li className="custom-select-comp-empty">
                 No results found

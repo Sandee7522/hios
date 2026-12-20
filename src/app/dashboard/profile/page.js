@@ -36,7 +36,6 @@ export default function ProfilePage() {
     const fetchProfile = async () => {
       try {
         const cookieUser = getUserProfile();
-        console.log("[Profile] Cookie user:", cookieUser);
         if (!cookieUser?._id) {
           console.warn("[Profile] No user _id in cookies");
           setLoading(false);
@@ -44,20 +43,16 @@ export default function ProfilePage() {
         }
         setUser(cookieUser);
 
-        console.log("[Profile] Fetching profile for userId:", cookieUser._id);
         const res = await requestWithAuth(GET_PROFILE_BY_ID(cookieUser._id), {
           method: "GET",
           allowedRoles: ["user", "student", "instructor", "admin"],
         });
-        console.log("[Profile] API response:", res);
 
         if (res?.status === 200 && res?.data) {
           const data = res.data;
-          console.log("[Profile] Profile data loaded:", data);
 
           // Profile not created yet — just set user info from Users table
           if (data.profileNotCreated) {
-            console.log("[Profile] No profile yet, user info:", data.user_id);
             setUser({ _id: cookieUser._id, name: data.user_id?.name, email: data.user_id?.email });
           } else {
             // Full profile exists
@@ -131,9 +126,6 @@ export default function ProfilePage() {
       const isUpdate = !!profile;
       const url = isUpdate ? UPDATE_PROFILE : CREATE_PROFILE;
 
-      console.log("[Profile] Save mode:", isUpdate ? "UPDATE" : "CREATE");
-      console.log("[Profile] Form data:", form);
-      console.log("[Profile] API URL:", url);
 
       const formData = new FormData();
       formData.append("username", form.username);
@@ -151,7 +143,6 @@ export default function ProfilePage() {
 
       const file = fileRef.current?.files?.[0];
       if (file) {
-        console.log("[Profile] Uploading image:", file.name, file.size, "bytes");
         formData.append("profileImage", file);
       }
 
@@ -162,7 +153,6 @@ export default function ProfilePage() {
       });
 
       const data = await res.json();
-      console.log("[Profile] Save response:", res.status, data);
 
       if (res.ok) {
         setSuccessMsg(isUpdate ? "Profile updated!" : "Profile created!");
@@ -175,7 +165,6 @@ export default function ProfilePage() {
           method: "GET",
           allowedRoles: ["user", "student", "instructor", "admin"],
         });
-        console.log("[Profile] Re-fetched after save:", freshRes);
 
         if (freshRes?.status === 200 && freshRes?.data && !freshRes.data.profileNotCreated) {
           setProfile(freshRes.data);
@@ -223,7 +212,6 @@ export default function ProfilePage() {
   const profileImage = imagePreview || profile?.profileImage;
   const userName = user?.name || profile?.user_id?.name || "User";
   const userEmail = user?.email || profile?.user_id?.email || "";
-  console.log("[Profile] Render — userName:", userName, "userEmail:", userEmail, "profile:", !!profile, "user:", user);
 
   return (
     <DashboardLayout role="user">
@@ -436,10 +424,9 @@ export default function ProfilePage() {
                 {profile.instructorStatus && profile.instructorStatus !== "none" && (
                   <div>
                     <span className="text-slate-500">Instructor Status </span>
-                    <span className={`capitalize font-medium ${
-                      profile.instructorStatus === "approved" ? "text-emerald-400" :
-                      profile.instructorStatus === "pending" ? "text-amber-400" : "text-red-400"
-                    }`}>
+                    <span className={`capitalize font-medium ${profile.instructorStatus === "approved" ? "text-emerald-400" :
+                        profile.instructorStatus === "pending" ? "text-amber-400" : "text-red-400"
+                      }`}>
                       {profile.instructorStatus}
                     </span>
                   </div>

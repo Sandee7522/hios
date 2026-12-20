@@ -73,8 +73,18 @@ function SidebarNav({ pathname, openMenus, toggleMenu, onClose }) {
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-5 border-b border-indigo-900/35 shrink-0 bg-slate-950/35">
         <span className="flex items-center gap-2.5 text-[20px] font-bold text-slate-100 tracking-wide">
-          <FiHome size={18} className="text-slate-300" />
-          Admin Panel
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/95 shadow-[0_6px_18px_rgba(2,6,23,.25)]">
+            <img
+              src="/velhu-logo.avif"
+              alt="VELHU Logo"
+              width={36}
+              height={36}
+              loading="eager"
+              decoding="async"
+              className="h-9 w-9 object-contain"
+            />
+          </span>
+          <span>Admin Panel</span>
         </span>
         {/* Close button – only rendered in mobile drawer */}
         {onClose && (

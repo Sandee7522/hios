@@ -23,9 +23,18 @@ function AuthPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirect');
-  const safeRedirect = redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')
-    ? redirectTo
-    : '/dashboard';
+  const safeRedirect = (() => {
+    if (!redirectTo || !redirectTo.startsWith('/') || redirectTo.startsWith('//') || redirectTo.includes('\\') || /[%\u0000-\u001F\u007F]/.test(redirectTo)) return '/dashboard';
+    try {
+      const url = new URL(redirectTo, 'https://velhu.local');
+      if (url.origin !== 'https://velhu.local') return '/dashboard';
+      const allowedPaths = ['/dashboard', '/courses'];
+      if (!allowedPaths.some((path) => url.pathname === path || url.pathname.startsWith(`${path}/`))) return '/dashboard';
+      return `${url.pathname}${url.search}${url.hash}`;
+    } catch {
+      return '/dashboard';
+    }
+  })();
   const [isSignUp, setIsSignUp] = useState(false);
 
   // Open Sign Up panel if redirected from /register
@@ -40,6 +49,7 @@ function AuthPageContent() {
   const [loginPassword, setLoginPassword] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
+  const [loginValidation, setLoginValidation] = useState({ email: '', password: '' });
   const [showLoginPw, setShowLoginPw] = useState(false);
 
   /* ---- Sign Up state ---- */
@@ -48,6 +58,7 @@ function AuthPageContent() {
   const [regPassword, setRegPassword] = useState('');
   const [regLoading, setRegLoading] = useState(false);
   const [regError, setRegError] = useState('');
+  const [regValidation, setRegValidation] = useState({ name: '', email: '', password: '' });
   const [showRegPw, setShowRegPw] = useState(false);
 
   /* ---- OTP state ---- */
@@ -78,6 +89,12 @@ function AuthPageContent() {
   /* ============ SIGN IN ============ */
   const handleLogin = useCallback(async (e) => {
     e.preventDefault();
+    const validation = {
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail.trim()) ? '' : 'Enter a valid email address.',
+      password: loginPassword.length >= 6 ? '' : 'Password must be at least 6 characters.',
+    };
+    setLoginValidation(validation);
+    if (validation.email || validation.password) return;
     setLoginLoading(true);
     setLoginError('');
     try {
@@ -171,7 +188,15 @@ function AuthPageContent() {
 
   /* ============ SIGN UP — sends OTP ============ */
   const handleRegister = useCallback(async (e) => {
+    e.preventEvent?.();
     e.preventDefault();
+    const validation = {
+      name: regName.trim().length >= 2 ? '' : 'Enter your full name.',
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(regEmail.trim()) ? '' : 'Enter a valid email address.',
+      password: regPassword.length >= 6 ? '' : 'Password must be at least 6 characters.',
+    };
+    setRegValidation(validation);
+    if (validation.name || validation.email || validation.password) return;
     setRegLoading(true);
     setRegError('');
     try {
@@ -273,6 +298,17 @@ function AuthPageContent() {
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px]" />
           </div>
+          <span className="relative z-10 mb-4 grid h-28 w-28 place-items-center rounded-full border border-white/30 bg-white/95 shadow-[0_12px_32px_rgba(2,6,23,.35)]">
+            <img
+              src="/velhu-logo.avif"
+              alt="VELHU Logo"
+              width={96}
+              height={96}
+              loading="eager"
+              decoding="async"
+              className="h-24 w-24 object-contain"
+            />
+          </span>
 
           <motion.div
             className="relative w-52 h-52 rounded-2xl overflow-hidden mb-6 shadow-xl shadow-cyan-900/20 border border-cyan-800/20"
@@ -297,8 +333,8 @@ function AuthPageContent() {
               className="mt-4 text-cyan-700/80 text-xs text-center max-w-55 leading-relaxed"
             >
               {isSignUp
-                ? 'Begin your journey into the mystical arts'
-                : 'Welcome back, seeker of knowledge'}
+                ? 'Start learning with practical projects and mentor guidance'
+                : 'Welcome back to your VELHU learning journey'}
             </motion.p>
           </AnimatePresence>
         </div>
@@ -330,8 +366,8 @@ function AuthPageContent() {
                       {loginError && <ErrorBox message={loginError} />}
 
                       <form onSubmit={handleLogin} className="space-y-5">
-                        <InputField label="Email Address" type="email" value={loginEmail} onChange={setLoginEmail} placeholder="velhusupport@gmail.com" />
-                        <PasswordField label="Password" value={loginPassword} onChange={setLoginPassword} show={showLoginPw} toggleShow={() => setShowLoginPw(!showLoginPw)} />
+                        <InputField label="Email Address" type="email" value={loginEmail} onChange={setLoginEmail} placeholder="velhusupport@gmail.com" error={loginValidation.email} />
+                        <PasswordField label="Password" value={loginPassword} onChange={setLoginPassword} show={showLoginPw} toggleShow={() => setShowLoginPw(!showLoginPw)} error={loginValidation.password} />
 
                         <div className="flex justify-end">
                           <Link href="/forgot-password" className="text-xs text-cyan-500/70 hover:text-cyan-400 transition">
@@ -406,14 +442,14 @@ function AuthPageContent() {
                     /* ---- Registration Form ---- */
                     <motion.div key="reg-form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                       <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">Create Account</h1>
-                      <p className="text-slate-500 text-sm mb-7">Start your mystical journey today</p>
+                      <p className="text-slate-500 text-sm mb-7">Start building career-ready skills today</p>
 
                       {regError && <ErrorBox message={regError} />}
 
                       <form onSubmit={handleRegister} className="space-y-5">
-                        <InputField label="Full Name" type="text" value={regName} onChange={setRegName} placeholder="Your name" />
-                        <InputField label="Email Address" type="email" value={regEmail} onChange={setRegEmail} placeholder="velhusupport@gmail.com" />
-                        <PasswordField label="Password" value={regPassword} onChange={setRegPassword} show={showRegPw} toggleShow={() => setShowRegPw(!showRegPw)} minLength={6} placeholder="Min 6 characters" />
+                        <InputField label="Full Name" type="text" value={regName} onChange={setRegName} placeholder="Your name" error={regValidation.name} />
+                        <InputField label="Email Address" type="email" value={regEmail} onChange={setRegEmail} placeholder="velhusupport@gmail.com" error={regValidation.email} />
+                        <PasswordField label="Password" value={regPassword} onChange={setRegPassword} show={showRegPw} toggleShow={() => setShowRegPw(!showRegPw)} minLength={6} placeholder="Min 6 characters" error={regValidation.password} />
                         <SubmitButton loading={regLoading} text="Create Account" loadingText="Sending OTP..." />
                       </form>
 
@@ -477,9 +513,17 @@ function AuthPageContent() {
 function MobileLogo() {
   return (
     <div className="lg:hidden flex items-center gap-3 mb-7 justify-center">
-      <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-800/30">
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="VELHU learner joining a structured online course" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }} className="image-placeholder w-full h-full object-cover" />
-      </div>
+      <span className="grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-white/95 shadow-[0_8px_24px_rgba(2,6,23,.28)]">
+        <img
+          src="/velhu-logo.avif"
+          alt="VELHU Logo"
+          width={44}
+          height={44}
+          loading="eager"
+          decoding="async"
+          className="h-10 w-10 object-contain"
+        />
+      </span>
       <div>
         <p className="text-cyan-400/60 text-[10px] tracking-wider uppercase">VELHU</p>
         <p className="text-white font-bold text-sm">LEARN. BUILD. GROW.</p>
@@ -488,7 +532,7 @@ function MobileLogo() {
   );
 }
 
-function InputField({ label, type, value, onChange, placeholder }) {
+function InputField({ label, type, value, onChange, placeholder, error = '' }) {
   return (
     <div>
       <label className="block text-xs text-slate-500 mb-2 uppercase tracking-wider font-medium">{label}</label>
@@ -498,13 +542,15 @@ function InputField({ label, type, value, onChange, placeholder }) {
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required
+        aria-invalid={Boolean(error)}
         className="w-full px-4 py-3 rounded-xl bg-white/5 border border-cyan-900/30 text-white text-sm placeholder-slate-600 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all"
       />
+      {error && <p className="mt-1.5 text-xs text-red-300">{error}</p>}
     </div>
   );
 }
 
-function PasswordField({ label, value, onChange, show, toggleShow, minLength = 1, placeholder = "Enter your password" }) {
+function PasswordField({ label, value, onChange, show, toggleShow, minLength = 1, placeholder = "Enter your password", error = '' }) {
   return (
     <div>
       <label className="block text-xs text-slate-500 mb-2 uppercase tracking-wider font-medium">{label}</label>
@@ -516,6 +562,7 @@ function PasswordField({ label, value, onChange, show, toggleShow, minLength = 1
           placeholder={placeholder}
           required
           minLength={minLength}
+          aria-invalid={Boolean(error)}
           className="w-full px-4 py-3 rounded-xl bg-white/5 border border-cyan-900/30 text-white text-sm placeholder-slate-600 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all pr-12"
         />
         <button
@@ -526,6 +573,7 @@ function PasswordField({ label, value, onChange, show, toggleShow, minLength = 1
           {show ? <EyeOffIcon /> : <EyeIcon />}
         </button>
       </div>
+      {error && <p className="mt-1.5 text-xs text-red-300">{error}</p>}
     </div>
   );
 }
@@ -535,7 +583,7 @@ function SubmitButton({ loading, text, loadingText }) {
     <button
       type="submit"
       disabled={loading}
-      className="w-full py-3.5 rounded-xl font-semibold text-sm text-white transition-all duration-300 bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 hover:from-cyan-500 hover:via-blue-500 hover:to-purple-500 shadow-lg shadow-blue-900/30 hover:shadow-blue-800/40 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+      className="btn-primary w-full"
     >
       {loading ? (
         <>

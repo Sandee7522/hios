@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import CourseImage from "./CourseImage";
+import ScrollReveal from "@/components/common/ScrollReveal";
+import AnimatedCounter from "@/components/common/AnimatedCounter";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 const stats = [
   ["10,000+", "Active Learners"],
@@ -12,15 +15,39 @@ const stats = [
 ];
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 180, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 180, damping: 24 });
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
+  const orbY = useTransform(smoothY, [-0.5, 0.5], [18, -18]);
+
+  const handleHeroPointer = (event) => {
+    if (reduceMotion || window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  };
+
+  const resetHeroPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <section className="relative overflow-hidden pt-28 md:pt-36">
-      <div className="absolute left-[72%] top-20 h-72 w-72 rounded-full bg-blue-500/20 blur-[90px]" />
+      <motion.div
+        className="absolute left-[72%] top-20 h-72 w-72 rounded-full bg-blue-500/20 blur-[90px]"
+        style={{ y: orbY }}
+        aria-hidden="true"
+      />
       <div className="relative mx-auto max-w-[1380px] px-5 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
           <div>
             <div className="mb-6 flex items-center gap-4">
-              <span className="glass-pill px-4 py-2 text-[11px] font-bold tracking-[0.16em] text-blue-100">ONLINE &amp; LIVE LEARNING PLATFORM</span>
-              <span className="font-mono text-xs text-blue-100/60">01</span>
+
             </div>
             <h1 className="max-w-[760px] text-[clamp(3rem,6vw,5.8rem)] font-black leading-[0.94] tracking-[-0.065em] text-white">
               Master Skills That Accelerate Your Career
@@ -44,7 +71,13 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto h-[520px] w-full max-w-[560px]" aria-label="VELHU project showcase previews">
+          <motion.div
+            className="relative mx-auto h-[520px] w-full max-w-[560px] [perspective:1200px] [transform-style:preserve-3d]"
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d", willChange: "transform" }}
+            onPointerMove={handleHeroPointer}
+            onPointerLeave={resetHeroPointer}
+            aria-label="VELHU project showcase previews"
+          >
             <CourseImage
               src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85"
               alt="VELHU learners collaborating on practical projects in a modern classroom"
@@ -59,17 +92,23 @@ export default function Hero() {
               fallbackLabel="VELHU digital classroom"
               className="absolute bottom-0 right-0 h-[300px] w-[50%] object-cover border border-white/20 [clip-path:polygon(28%_0,72%_0,100%_50%,72%_100%,28%_100%,0_50%)]"
             />
-            <div className="glass-pill absolute right-1 top-16 px-5 py-3 text-center shadow-[0_12px_35px_rgba(2,6,23,.35)]">
+            <motion.div
+              className="glass-pill absolute right-1 top-16 px-5 py-3 text-center shadow-[0_12px_35px_rgba(2,6,23,.35)] [transform:translateZ(95px)]"
+              animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+            >
               <span className="block text-lg font-black text-white">95%</span>
               <span className="font-mono text-[9px] tracking-[0.18em] text-blue-100/70">COMPLETION</span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
-        <div className="glass-card mt-10 grid grid-cols-2 divide-x divide-white/10 md:grid-cols-4" id="work">
+        <div className="glass-card mt-10 grid grid-cols-2 divide-x divide-white/10 md:grid-cols-4" id="impact">
           {stats.map(([value, label]) => (
             <div key={label} className="px-4 py-6 text-center md:px-6">
-              <div className="text-2xl font-black text-white md:text-3xl">{value}</div>
+              <div className="text-2xl font-black text-white md:text-3xl">
+                <AnimatedCounter value={value} />
+              </div>
               <div className="mt-1 text-xs font-semibold text-slate-200/65">{label}</div>
             </div>
           ))}

@@ -34,6 +34,7 @@ export default function CourseImage({
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
+      decoding="async"
       className={className}
       onError={() => setFailed(true)}
     />

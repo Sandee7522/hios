@@ -512,8 +512,9 @@ export default function CourseDetailPage() {
                 >
                   <img
                     src={course.thumbnail}
-                    alt={course.title}
-                    loading="lazy"
+                    alt={`VELHU ${course.title} course preview`}
+                    loading="eager"
+                    decoding="async"
                     onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -919,8 +920,9 @@ export default function CourseDetailPage() {
                   {courseDetails.teacherImg ? (
                     <img
                       src={courseDetails.teacherImg}
-                      alt={courseDetails.teacherName}
+                      alt={`VELHU ${courseDetails.teacherName || "expert mentor"} instructor portrait`}
                       loading="lazy"
+                      decoding="async"
                       onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
                       className="w-16 h-16 rounded-full object-cover border-2 border-violet-500/30 flex-shrink-0"
                     />

@@ -1,19 +1,11 @@
 import connectDB from "@/config/database";
 import { Courses } from "@/models/schemaModal";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
 
-function getBaseUrl() {
-    const configuredUrl =
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        process.env.SITE_URL ||
-        "https://skills.vellhu.co";
-
-    return configuredUrl.replace(/\/+$/, "");
-}
-
 export default async function sitemap() {
-    const baseUrl = getBaseUrl();
+    const baseUrl = getSiteUrl();
     const now = new Date();
 
     const staticPages = [

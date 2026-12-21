@@ -1,15 +1,6 @@
-function getBaseUrl() {
-    const configuredUrl =
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        process.env.SITE_URL ||
-        "https://skills.vellhu.co";
-
-    return configuredUrl.replace(/\/+$/, "");
-}
+import { getAbsoluteSiteUrl } from "@/lib/siteUrl";
 
 export default function robots() {
-    const baseUrl = getBaseUrl();
-
     return {
         rules: [
             {
@@ -56,6 +47,6 @@ export default function robots() {
                 disallow: ["/admin", "/api", "/dashboard", "/checkout", "/login", "/signup", "/register"],
             },
         ],
-        sitemap: `${baseUrl}/sitemap.xml`,
+        sitemap: getAbsoluteSiteUrl("/sitemap.xml"),
     };
 }

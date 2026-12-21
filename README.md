@@ -48,6 +48,8 @@ SMTP_VERIFY_EMAIL=admin_verify_email@gmail.com
 # ─── Public (Accessible in Browser) ───
 NEXT_PUBLIC_API_URL=/api
 NEXT_PUBLIC_RAZORPAY_KEY_ID=your_razorpay_key_id
+NEXT_PUBLIC_SITE_URL=https://skills.vellhu.co
+SITE_URL=https://skills.vellhu.co
 ```
 
 ### 3. Run Development Server

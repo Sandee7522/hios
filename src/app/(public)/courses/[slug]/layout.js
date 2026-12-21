@@ -1,6 +1,7 @@
 import connectDB from "@/config/database";
 import { Courses } from "@/models/schemaModal";
 import { CourseSchema } from "@/components/seo/JsonLd";
+import { getAbsoluteSiteUrl, getSiteUrl } from "@/lib/siteUrl";
 
 const courseNames = {
     "frontend-development": "Frontend Development",
@@ -20,12 +21,8 @@ export async function generateMetadata({ params }) {
     const courseName = courseNames[slug] || slugName || "VELHU Course";
     const title = `${courseName} | VELHU`;
     const description = `Explore ${courseName} at VELHU. Review the curriculum, instructor details, and learning outcomes.`;
-    const baseUrl = (
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        process.env.SITE_URL ||
-        "https://skills.vellhu.co"
-    ).replace(/\/+$/, "");
-    const canonicalUrl = `${baseUrl}/courses/${encodeURIComponent(slug)}`;
+    const baseUrl = getSiteUrl();
+    const canonicalUrl = getAbsoluteSiteUrl(`/courses/${encodeURIComponent(slug)}`);
 
     return {
         title,
@@ -65,11 +62,7 @@ export default async function CourseLayout({ children, params }) {
         console.error("Course schema lookup failed:", error);
     }
 
-    const baseUrl = (
-        process.env.NEXT_PUBLIC_SITE_URL ||
-        process.env.SITE_URL ||
-        "https://skills.vellhu.co"
-    ).replace(/\/+$/, "");
+    const baseUrl = getSiteUrl();
 
     const fallbackCourse = {
         title: courseNames[slug] || "VELHU Course",

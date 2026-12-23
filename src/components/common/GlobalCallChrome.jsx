@@ -15,7 +15,7 @@ export default function GlobalCallChrome() {
       <Footer />
       <div className="fixed inset-x-0 bottom-0 z-[70] flex h-12 items-center justify-center border-t border-white/14 bg-[rgba(6,13,41,0.85)] px-4 backdrop-blur-[14px]">
         <a
-          href="tel:+918368427931"
+          href="tel:+916389427931"
           className="btn-glass h-9 min-h-9 px-5 py-1.5 text-sm"
           aria-label="Call VELHU at +91 83684 27931"
         >

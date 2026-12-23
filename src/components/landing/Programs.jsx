@@ -244,7 +244,7 @@ export default function Programs({ initialCategory = "All" }) {
           </div>
           <div className="flex flex-wrap gap-3 md:justify-end">
             <Link href="/contact" className="btn-accent">Join Community <ArrowRight size={16} /></Link>
-            <a href="tel:+918368427931" className="btn-glass">Call Now</a>
+            <a href="tel:+916389427931" className="btn-glass">Call Now</a>
           </div>
         </div>
 

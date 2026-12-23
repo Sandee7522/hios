@@ -62,11 +62,11 @@ export default function Hero() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/courses" className="btn-primary">Explore Courses <ArrowRight size={18} /></Link>
               <Link href="/login?redirect=%2Fdashboard" className="btn-glass">Go to Dashboard</Link>
-              <a href="tel:+919794403924" className="btn-glass">Call Now</a>
+              <a href="tel:+916389427931" className="btn-glass">Call Now</a>
             </div>
             <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-200/75">
               <span className="flex items-center gap-2"><MapPin size={15} />Noida, Delhi NCR</span>
-              <a className="flex items-center gap-2 hover:text-white" href="tel:+919794403924"><Phone size={15} />+91 97944 03924</a>
+              <a className="flex items-center gap-2 hover:text-white" href="tel:+916389427931"><Phone size={15} />+91 97944 03924</a>
               <a className="flex items-center gap-2 hover:text-white" href="mailto:velhusupport@gmail.com"><Mail size={15} />velhusupport@gmail.com</a>
             </div>
           </div>

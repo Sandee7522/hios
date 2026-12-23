@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[rgba(6,13,41,0.72)] backdrop-blur-[16px]">
+    <footer className="pb-12 border-t border-white/10 bg-[rgba(6,13,41,0.72)] backdrop-blur-[16px]">
       <div className="mx-auto max-w-[1380px] px-5 py-14 md:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr]">
           <div>

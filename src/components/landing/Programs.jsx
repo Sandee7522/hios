@@ -7,6 +7,8 @@ import { GET_ALL_COURSES } from "@/app/dashboard/utils/api";
 import CourseImage from "./CourseImage";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import TiltCard3D from "@/components/common/TiltCard3D";
+import { useRouter } from "next/navigation";
+import StudentReviewsSection from "./StudentReviewsSection";
 
 const levelLabels = {
   beginner: "Beginner",
@@ -15,6 +17,7 @@ const levelLabels = {
 };
 
 export default function Programs({ initialCategory = "All" }) {
+  const router = useRouter();
   const [courses, setCourses] = useState([]);
   const [activeTab, setActiveTab] = useState(initialCategory);
   const [query, setQuery] = useState("");
@@ -69,11 +72,28 @@ export default function Programs({ initialCategory = "All" }) {
   }, [initialCategory]);
 
   const tabs = useMemo(() => {
-    const categoryNames = courses
-      .map((course) => course.categoryId?.name)
-      .filter(Boolean);
-    return ["All", ...Array.from(new Set(categoryNames))];
-  }, [courses]);
+    return [
+      "All",
+      "Data Science & Analytics",
+      "AI/ML Engineering",
+      "Digital Marketing With AI",
+      "Banking & Finance",
+      "The Marketing Garage",
+      "Software Development Courses",
+      "DSA Courses",
+      "Video Editing",
+    ];
+  }, []);
+
+  const selectCategory = useCallback((category) => {
+    setActiveTab(category);
+    setQuery("");
+    const params = new URLSearchParams(window.location.search);
+    if (category === "All") params.delete("category");
+    else params.set("category", category);
+    const nextUrl = params.toString() ? `/courses?${params.toString()}` : "/courses";
+    router.replace(nextUrl, { scroll: false });
+  }, [router]);
 
   const visibleCourses = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -107,11 +127,11 @@ export default function Programs({ initialCategory = "All" }) {
               className="h-12 w-full rounded-full border border-white/15 bg-white/[0.07] pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-300/55 focus:border-blue-300/70 focus:ring-2 focus:ring-blue-400/30"
             />
           </label>
-          <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Course category filters">
+          <div className="no-scrollbar flex gap-1 overflow-x-auto whitespace-nowrap" role="tablist" aria-label="Course category filters">
             {(query.trim() || activeTab !== "All") && (
               <button
                 type="button"
-                onClick={() => { setQuery(""); setActiveTab("All"); }}
+                onClick={() => selectCategory("All")}
                 className="btn-ghost shrink-0"
               >
                 Clear Filters
@@ -123,7 +143,7 @@ export default function Programs({ initialCategory = "All" }) {
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => selectCategory(tab)}
                 className={`btn-tab ${activeTab === tab ? "active" : ""}`}
               >
                 {tab === "Free" ? "Free Webinars" : tab}
@@ -213,7 +233,24 @@ export default function Programs({ initialCategory = "All" }) {
           </div>
         )}
 
-        <div className="glass-card mt-8 grid gap-6 overflow-hidden p-6 md:grid-cols-[1.05fr_.95fr] md:items-center md:p-8">
+        <div id="community" className="glass-card mt-8 grid gap-6 overflow-hidden p-6 md:grid-cols-[1.1fr_.9fr] md:items-center md:p-8">
+          <div>
+            <p className="font-mono text-xs tracking-[0.18em] text-blue-100/70">VELHU COMMUNITY</p>
+            <h3 className="mt-3 text-3xl font-black text-white">Join Our Community &amp; Get Access to</h3>
+            <p className="mt-2 text-xl font-bold text-blue-100">Latest Updates By Top Mentors</p>
+            <p className="mt-4 max-w-2xl leading-7 text-slate-200/72">
+              Stay close to live doubt sessions, webinar alerts, project feedback, and practical career roadmaps from experienced mentors.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Link href="/contact" className="btn-accent">Join Community <ArrowRight size={16} /></Link>
+            <a href="tel:+918368427931" className="btn-glass">Call Now</a>
+          </div>
+        </div>
+
+        <StudentReviewsSection />
+
+        <div className="glass-card mt-12 grid gap-6 overflow-hidden p-6 md:grid-cols-[1.05fr_.95fr] md:items-center md:p-8">
           <div>
             <span className="glass-pill inline-flex items-center gap-2 px-3 py-2 text-xs font-bold text-blue-100">
               <Award size={16} />VELHU CERTIFICATE

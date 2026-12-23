@@ -8,356 +8,220 @@ import {
   Lessons,
   Modules,
   Quizzes,
+  Reviews,
   UserDetails,
   UserRoles,
   Users,
 } from "./src/models/schemaModal.js";
 
-const courses = [
-  {
-    title: "Frontend Development",
-    slug: "frontend-development",
-    category: "Development",
-    thumbnail: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85",
-    level: "beginner",
-    price: 4999,
-    format: "Live + Recorded",
-    description: "Build responsive interfaces with HTML5, CSS3, JavaScript, React.js, real-world projects, and a completion certificate.",
-    shortDescription: "Master modern frontend development and responsive React interfaces.",
-    requirements: ["Basic computer skills", "A modern browser", "No prior coding experience required"],
-    whatYouWillLearn: ["Semantic HTML5", "Modern CSS3", "JavaScript fundamentals", "React.js", "Responsive UI", "Project deployment"],
-    tags: ["frontend", "html", "css", "javascript", "react"],
-    modules: [
-      ["Introduction", "Understand frontend development and the VELHU learning workflow."],
-      ["HTML5 Foundations", "Build accessible page structure with semantic HTML5."],
-      ["CSS3 Styling", "Create polished layouts using modern CSS and responsive techniques."],
-      ["Modern JavaScript", "Learn variables, functions, DOM APIs, events, and asynchronous code."],
-      ["React.js Development", "Build reusable components, stateful interfaces, and routed applications."],
-      ["Responsive Projects", "Create portfolio-ready responsive projects for the real world."],
-      ["Final Project & Certificate", "Complete the final assessment and submit the course project."],
-    ],
-  },
-  {
-    title: "Backend Development",
-    slug: "backend-development",
-    category: "Development",
-    thumbnail: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
-    level: "intermediate",
-    price: 5999,
-    format: "Live + Recorded",
-    description: "Create secure APIs and scalable server applications using Node.js, Express, SQL/MongoDB, authentication, and deployment.",
-    shortDescription: "Build REST APIs and secure backend systems with Node.js.",
-    requirements: ["JavaScript basics", "Understanding of HTTP", "A code editor"],
-    whatYouWillLearn: ["Node.js", "Express", "REST APIs", "SQL and MongoDB", "Authentication", "Deployment"],
-    tags: ["backend", "nodejs", "express", "mongodb", "sql"],
-    modules: [
-      ["Introduction", "Understand backend architecture and the course roadmap."],
-      ["Node.js Fundamentals", "Build server-side programs with Node.js and the npm ecosystem."],
-      ["Express & Middleware", "Create clean routes, middleware, validation, and API responses."],
-      ["REST API Development", "Design resource-based APIs and implement CRUD operations."],
-      ["Databases", "Model and integrate SQL and MongoDB data."],
-      ["Authentication & Security", "Implement login, authorization, password security, and API protection."],
-      ["Deployment & Certificate", "Test, deploy, document, and submit a backend capstone."],
-    ],
-  },
-  {
-    title: "Full Stack Development",
-    slug: "full-stack-development",
-    category: "Development",
-    thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
-    level: "beginner",
-    price: 12999,
-    format: "Live Interactive",
-    description: "Learn complete MERN/full-stack development with end-to-end capstones, Git, deployment, doubt sessions, career assistance, and certificate.",
-    shortDescription: "Build complete web applications from interface to deployment.",
-    requirements: ["Basic computer skills", "Interest in web development", "Commitment to weekly projects"],
-    whatYouWillLearn: ["Complete MERN stack", "Frontend and backend integration", "Git and deployment", "Capstone projects", "Career assistance"],
-    tags: ["full-stack", "mern", "react", "nodejs", "mongodb"],
-    modules: [
-      ["Introduction", "Set learning goals and understand the full-stack workflow."],
-      ["Frontend Foundations", "Build responsive React interfaces and reusable components."],
-      ["Backend Foundations", "Create Express services, REST APIs, and secure authentication."],
-      ["Database Integration", "Connect applications to MongoDB and structure application data."],
-      ["Git & Testing", "Use version control and test features throughout the project."],
-      ["Deployment", "Publish and monitor a complete full-stack application."],
-      ["Capstone & Career Support", "Complete an end-to-end project and prepare for interviews."],
-    ],
-  },
-  {
-    title: "Digital Marketing",
-    slug: "digital-marketing",
-    category: "Marketing",
-    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
-    level: "beginner",
-    price: 3999,
-    format: "Live + Recorded",
-    description: "Master SEO, social media growth, performance ads, content strategy, analytics, campaign planning, and a completion certificate.",
-    shortDescription: "Build practical skills across organic and performance marketing.",
-    requirements: ["Basic understanding of social media", "Curiosity about brands and audiences", "No prior marketing experience required"],
-    whatYouWillLearn: ["SEO", "Social media growth", "Performance ads", "Content strategy", "Analytics", "Campaign planning"],
-    tags: ["seo", "social-media", "performance-ads", "content", "analytics"],
-    modules: [
-      ["Introduction", "Understand the digital marketing funnel and campaign landscape."],
-      ["SEO Fundamentals", "Learn keyword research, on-page optimization, and technical SEO basics."],
-      ["Social Media Growth", "Create audience-led content plans and organic growth strategies."],
-      ["Performance Advertising", "Structure, launch, test, and optimize paid campaigns."],
-      ["Content Strategy", "Plan useful content and build a consistent brand voice."],
-      ["Analytics & Reporting", "Measure traffic, engagement, conversions, and campaign performance."],
-      ["Campaign Project & Certificate", "Create a complete campaign plan and earn the certificate."],
-    ],
-  },
-  {
-    title: "Free Webinars with Certificate",
-    slug: "free-webinars-with-certificate",
-    category: "Free",
-    thumbnail: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85",
-    level: "beginner",
-    price: 0,
-    format: "Live Session",
-    description: "Attend free expert-led live workshops on coding, AI tools, and career growth and receive an instant participation certificate.",
-    shortDescription: "Join free live learning sessions and earn a participation certificate.",
-    requirements: ["A modern browser", "Stable internet connection", "Curiosity to learn"],
-    whatYouWillLearn: ["Coding fundamentals", "Modern AI tools", "Career planning", "Live mentor interaction", "Certificate participation"],
-    tags: ["free", "webinar", "certificate", "ai", "career"],
-    modules: [
-      ["Introduction", "Understand webinar expectations and join the VELHU learning community."],
-      ["Coding Essentials Webinar", "Explore practical coding concepts and developer workflows."],
-      ["AI Tools Webinar", "Learn how to use AI tools responsibly for study and productivity."],
-      ["Career Growth Webinar", "Build a focused action plan for a technology career."],
-      ["Certificate Participation", "Complete the participation activity and receive the webinar certificate."],
-    ],
-  },
+const exactCategories = [
+  "Data Science & Analytics",
+  "AI/ML Engineering",
+  "Digital Marketing With AI",
+  "Banking & Finance",
+  "The Marketing Garage",
+  "Software Development Courses",
+  "DSA Courses",
+  "Video Editing",
 ];
 
-function slugify(value) {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+const courseSeed = [
+  ["Data Science & Analytics", "Data Analytics with Excel, SQL & Power BI", "data-analytics-excel-sql-power-bi", "beginner", "Live + Recorded", 5999, "Learn data cleaning, SQL querying, dashboard design, and business reporting through practical analytics projects.", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85", ["Analytics Foundations", "Excel for Data", "SQL Queries", "Power BI Dashboards", "Business Case Studies", "Analytics Capstone"]],
+  ["Data Science & Analytics", "Python for Data Science", "python-for-data-science", "intermediate", "Live Interactive", 8999, "Build Python data workflows for EDA, visualization, statistics, machine learning, and portfolio-ready reports.", "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=85", ["Python Data Foundations", "NumPy and Pandas", "Visualization", "Statistics", "Machine Learning Basics", "Data Science Project"]],
+  ["AI/ML Engineering", "Applied AI & Machine Learning", "applied-ai-machine-learning", "intermediate", "Live + Recorded", 11999, "Train, evaluate, and deploy practical machine learning systems with scikit-learn, Python, and MLOps fundamentals.", "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85", ["ML Foundations", "Feature Engineering", "Model Training", "Evaluation", "Deployment", "Production ML Project"]],
+  ["AI/ML Engineering", "Generative AI Application Engineering", "generative-ai-app-engineering", "advanced", "Live Interactive", 13999, "Create production-minded AI applications using LLM APIs, RAG pipelines, prompt patterns, agents, and safety checks.", "https://images.unsplash.com/photo-1676299081847-7d18d0b3c1c7?auto=format&fit=crop&w=1200&q=85", ["LLM Fundamentals", "Prompt Engineering", "RAG Pipelines", "AI Agents", "Evaluation and Safety", "Generative AI Capstone"]],
+  ["Digital Marketing With AI", "AI-Powered Digital Marketing", "ai-powered-digital-marketing", "beginner", "Live + Recorded", 4999, "Plan SEO, content, social media, and paid campaigns with responsible AI workflows and clear performance measurement.", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85", ["Marketing Fundamentals", "AI for Research", "SEO Strategy", "Social Campaigns", "Performance Ads", "Campaign Analytics"]],
+  ["Digital Marketing With AI", "Social Media Growth & Content AI", "social-media-growth-content-ai", "beginner", "Live Interactive", 4499, "Build audience-first content systems, short-form campaigns, creator workflows, and AI-assisted reporting.", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=85", ["Audience Research", "Content Strategy", "Short-Form Content", "AI Creative Workflow", "Community Growth", "Growth Project"]],
+  ["Banking & Finance", "Banking Operations & Compliance", "banking-operations-compliance", "beginner", "Live + Recorded", 6999, "Understand retail banking operations, customer service, KYC, AML, risk controls, and regulatory processes.", "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=85", ["Indian Banking Landscape", "Accounts and Payments", "KYC and AML", "Risk and Compliance", "Customer Operations", "Banking Simulation"]],
+  ["Banking & Finance", "Financial Analysis & Wealth Planning", "financial-analysis-wealth-planning", "intermediate", "Live Interactive", 7999, "Analyze financial statements, investments, mutual funds, insurance, taxes, and goal-based wealth plans.", "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85", ["Personal Finance", "Financial Statements", "Investment Products", "Tax Planning", "Risk Profiling", "Client Plan Project"]],
+  ["The Marketing Garage", "Brand Building Bootcamp", "brand-building-bootcamp", "beginner", "Live + Recorded", 3999, "Create memorable brands through positioning, identity systems, storytelling, launch strategy, and audience research.", "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1200&q=85", ["Brand Strategy", "Positioning", "Visual Identity", "Brand Storytelling", "Launch Planning", "Brand Project"]],
+  ["The Marketing Garage", "Performance Marketing Garage", "performance-marketing-garage", "intermediate", "Live Interactive", 6499, "Execute measurable paid media campaigns across funnels, audiences, creative testing, attribution, and optimization.", "https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=1200&q=85", ["Performance Funnel", "Tracking Setup", "Audience Strategy", "Creative Testing", "Campaign Optimization", "Media Plan Project"]],
+  ["Software Development Courses", "Frontend Development", "frontend-development", "beginner", "Live + Recorded", 4999, "Build accessible, responsive interfaces with HTML, CSS, JavaScript, React, and deployment-focused project work.", "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85", ["HTML and Accessibility", "Modern CSS", "JavaScript", "React Foundations", "Responsive Projects", "Frontend Deployment"]],
+  ["Software Development Courses", "Backend Development", "backend-development", "intermediate", "Live + Recorded", 5999, "Create secure REST APIs and server systems using Node.js, Express, MongoDB, authentication, testing, and deployment.", "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85", ["Node.js", "Express APIs", "Data Modeling", "Authentication", "Testing and Security", "Backend Deployment"]],
+  ["Software Development Courses", "Full Stack Development", "full-stack-development", "intermediate", "Live Interactive", 12999, "Ship complete MERN applications from responsive UI and APIs to database design, testing, deployment, and career interviews.", "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85", ["Full Stack Foundations", "React Frontend", "Express Backend", "MongoDB Data", "Testing and DevOps", "Capstone and Interview Prep"]],
+  ["DSA Courses", "DSA Fundamentals in Python", "dsa-fundamentals-python", "beginner", "Live + Recorded", 5499, "Master arrays, strings, recursion, sorting, searching, trees, graphs, and coding interview problem-solving patterns.", "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=85", ["Complexity Analysis", "Arrays and Strings", "Recursion", "Sorting and Searching", "Trees and Graphs", "Interview Patterns"]],
+  ["DSA Courses", "Competitive Programming Foundations", "competitive-programming-foundations", "advanced", "Live Interactive", 7499, "Improve contest performance with graph algorithms, dynamic programming, greedy strategies, and optimized implementations.", "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85", ["C++ Essentials", "Greedy Algorithms", "Dynamic Programming", "Advanced Graphs", "Number Theory", "Contest Practice"]],
+];
+
+const learnerNames = [
+  ["Aarav Sharma", "Final-year Student"], ["Neha Kapoor", "Marketing Professional"], ["Riya Mehta", "Data Analyst"],
+  ["Kabir Singh", "Software Engineer"], ["Ananya Verma", "Career Switcher"], ["Vikram Patel", "Banking Professional"],
+  ["Sneha Iyer", "Product Designer"], ["Arjun Nair", "Full Stack Learner"], ["Meera Joshi", "Business Graduate"],
+  ["Rahul Gupta", "Content Creator"], ["Pooja Rao", "AI Enthusiast"], ["Dev Malhotra", "Finance Analyst"],
+  ["Isha Bhat", "Frontend Developer"], ["Aditya Jain", "Engineering Student"], ["Tara Deshmukh", "Video Creator"], ["Kunal Das", "Aspiring Developer"],
+];
 
 async function seed() {
-  if (!process.env.MONGODB_URI) {
-    throw new Error("MONGODB_URI is missing in .env");
-  }
-
+  if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is missing in .env");
   await mongoose.connect(process.env.MONGODB_URI);
   console.log("MongoDB connected.");
 
-  let instructorRole = await UserRoles.findOne({ user_type: "instructor" });
-  if (!instructorRole) {
-    instructorRole = await UserRoles.create({
-      user_type: "instructor",
-      description: "VELHU course instructor",
-    });
-  }
+  const instructorRole = await UserRoles.findOneAndUpdate(
+    { user_type: "instructor" },
+    { $set: { description: "VELHU course instructor" }, $setOnInsert: { user_type: "instructor" } },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+  );
+  const studentRole = await UserRoles.findOneAndUpdate(
+    { user_type: "student" },
+    { $set: { description: "VELHU seeded learner" }, $setOnInsert: { user_type: "student" } },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+  );
 
-  let instructor = await Users.findOne({ email: "mentor@velhu.in" });
-  if (!instructor) {
-    instructor = await Users.create({
-      name: "VELHU Expert Mentor",
-      email: "mentor@velhu.in",
-      password: await bcrypt.hash("Velhu@Seeder123", 12),
-      role_id: instructorRole._id,
-      isEmailVerified: true,
-    });
-  }
-
+  const instructor = await Users.findOneAndUpdate(
+    { email: "mentor@velhu.in" },
+    { $set: { name: "VELHU Expert Mentor", role_id: instructorRole._id, isEmailVerified: true } },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: { password: await bcrypt.hash("Velhu@Seeder123", 12) } },
+  );
   await UserDetails.findOneAndUpdate(
     { user_id: instructor._id },
-    {
-      $set: {
-        bio: "Expert educator and mentor at VELHU.",
-        phone: "+91 97944 03924",
-        username: "velhu-expert-mentor",
-        instructorStatus: "approved",
-      },
-    },
+    { $set: { bio: "Industry-focused VELHU educator.", phone: "+91 97944 03924", username: "velhu-expert-mentor", instructorStatus: "approved" } },
     { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
   );
 
   const categories = {};
-  for (const name of ["Development", "Marketing", "Free"]) {
+  for (const name of exactCategories) {
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     categories[name] = await Categories.findOneAndUpdate(
-      { slug: slugify(name) },
-      {
-        $set: {
-          name,
-          description: name === "Free" ? "Free VELHU webinars and certificate workshops" : `${name} courses at VELHU`,
-          isActive: true,
-        },
-        $setOnInsert: { slug: slugify(name) },
-      },
+      { $or: [{ name }, { slug }] },
+      { $set: { name, slug, description: `Practical VELHU programs in ${name}.`, isActive: true } },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
   }
 
-  const exactSlugs = courses.map((course) => course.slug);
-  const unrelatedCourses = await Courses.find(
-    { slug: { $nin: exactSlugs } },
-    { _id: 1 },
-  ).lean();
-  const unrelatedCourseIds = unrelatedCourses.map((course) => course._id);
-  if (unrelatedCourseIds.length > 0) {
-    await CourseDetails.deleteMany({ courseId: { $in: unrelatedCourseIds } });
-    await Quizzes.deleteMany({ courseId: { $in: unrelatedCourseIds } });
-    await Lessons.deleteMany({ courseId: { $in: unrelatedCourseIds } });
-    await Modules.deleteMany({ courseId: { $in: unrelatedCourseIds } });
-    await Courses.deleteMany({ _id: { $in: unrelatedCourseIds } });
+  const removedCourse = await Courses.findOne({ slug: "professional-video-editing" }).select("_id").lean();
+  if (removedCourse) {
+    await CourseDetails.deleteMany({ courseId: removedCourse._id });
+    await Modules.deleteMany({ courseId: removedCourse._id });
+    await Lessons.deleteMany({ courseId: removedCourse._id });
+    await Quizzes.deleteMany({ courseId: removedCourse._id });
+    await Reviews.deleteMany({ courseId: removedCourse._id });
+    await Courses.deleteOne({ _id: removedCourse._id });
+    console.log("Removed Professional Video Editing.");
   }
 
-  for (const data of courses) {
-    const oldCourse = await Courses.findOne({ slug: data.slug });
-    if (oldCourse) {
-      await CourseDetails.deleteMany({ courseId: oldCourse._id });
-      await Quizzes.deleteMany({ courseId: oldCourse._id });
-      await Lessons.deleteMany({ courseId: oldCourse._id });
-      await Modules.deleteMany({ courseId: oldCourse._id });
-      await Courses.deleteOne({ _id: oldCourse._id });
-    }
-
-    const course = await Courses.create({
-      title: data.title,
-      slug: data.slug,
-      description: data.description,
-      shortDescription: data.shortDescription,
-      thumbnail: data.thumbnail,
-      previewVideo: "",
-      instructorId: instructor._id,
-      categoryId: categories[data.category]._id,
-      level: data.level,
-      courseLanguage: "English",
-      price: data.price,
-      discount: 0,
-      totalFee: data.price,
-      currency: "INR",
-      partialPaymentEnabled: data.price > 0,
-      minimumPayment: data.price > 0 ? Math.round(data.price * 0.25) : 0,
-      duration: { hours: data.price === 0 ? 6 : data.title === "Full Stack Development" ? 120 : data.title === "Backend Development" ? 56 : data.title === "Frontend Development" ? 48 : 40, minutes: 0 },
-      requirements: data.requirements,
-      whatYouWillLearn: data.whatYouWillLearn,
-      tags: data.tags,
-      status: "published",
-      isPublished: true,
-      publishedAt: new Date(),
-    });
-
-    await CourseDetails.create({
-      courseId: course._id,
-      instructorId: instructor._id,
-      detailedDescription: data.description,
-      courseOutline: `${data.format} VELHU program with structured modules, hands-on projects, mentor support, and a completion certificate.`,
-      teacherName: instructor.name,
-      teacherDesignation: "VELHU Expert Mentor",
-      teacherBio: "Industry-focused educator delivering practical, career-ready learning at VELHU.",
-      teacherImg: "",
-      demoVideo: "",
-      syllabus: data.modules.map(([title, description]) => ({ title, description })),
-      faqs: [
-        {
-          question: "Is this course suitable for beginners?",
-          answer: data.level === "intermediate" ? "Some prior JavaScript or programming fundamentals are recommended." : "Yes. The course starts with foundational concepts and progresses step by step.",
+  for (let index = 0; index < courseSeed.length; index += 1) {
+    const [categoryName, title, slug, level, format, price, description, thumbnail, moduleTitles] = courseSeed[index];
+    const course = await Courses.findOneAndUpdate(
+      { slug },
+      {
+        $set: {
+          title, description, shortDescription: description, thumbnail, previewVideo: "",
+          instructorId: instructor._id, categoryId: categories[categoryName]._id,
+          level, format, courseLanguage: "English", price, discount: 0, totalFee: price,
+          currency: "INR", partialPaymentEnabled: price > 0, minimumPayment: Math.round(price * 0.25),
+          duration: { hours: format === "Live Interactive" ? 48 : 36, minutes: 0 },
+          requirements: ["Basic computer literacy", "Stable internet connection", "Interest in practical projects"],
+          whatYouWillLearn: moduleTitles, tags: moduleTitles.map((item) => item.toLowerCase()),
+          status: "published", isPublished: true, publishedAt: new Date(),
         },
-        {
-          question: "Does this course include a certificate?",
-          answer: "Yes. Eligible learners receive a VELHU completion or participation certificate.",
+      },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+    );
+
+    await CourseDetails.findOneAndUpdate(
+      { courseId: course._id },
+      {
+        $set: {
+          courseId: course._id, instructorId: instructor._id, detailedDescription: description,
+          courseOutline: `${format} VELHU program with structured modules, projects, mentor support, and certification.`,
+          teacherName: instructor.name, teacherDesignation: "VELHU Expert Mentor",
+          teacherBio: "Industry-focused educator delivering practical, career-ready learning at VELHU.",
+          teacherImg: "", demoVideo: "",
+          syllabus: moduleTitles.map((moduleTitle, moduleIndex) => ({
+            title: `Module ${String(moduleIndex + 1).padStart(2, "0")}`,
+            description: `Explore ${moduleTitle} through guided lessons, examples, and practical application.`,
+          })),
+          faqs: [
+            { question: "Is this course beginner friendly?", answer: level === "advanced" ? "Some prior subject knowledge is recommended; foundational concepts are refreshed before advanced work." : "Yes. The course progresses step by step and includes practical exercises." },
+            { question: "Does the course include certification?", answer: "Yes. Eligible learners receive a VELHU completion certificate after completing the course requirements." },
+          ],
+          targetAudience: ["Students", "Working professionals", "Career switchers"],
+          prerequisites: ["Basic computer literacy", "Stable internet connection"],
+          certificateEnabled: true,
         },
-      ],
-      targetAudience: ["Students", "Working professionals", "Career switchers"],
-      prerequisites: data.requirements,
-      certificateEnabled: true,
-    });
+      },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+    );
 
     let finalLesson = null;
-
-    for (let index = 0; index < data.modules.length; index += 1) {
-      const [moduleName, moduleDescription] = data.modules[index];
-      const module = await Modules.create({
-        courseId: course._id,
-        title: `Module ${String(index + 1).padStart(2, "0")}`,
-        description: moduleName === "Introduction" ? `Introduction: ${moduleDescription}` : moduleDescription,
-        order: index + 1,
-        isPublished: true,
-      });
-
-      finalLesson = await Lessons.create({
-        courseId: course._id,
-        moduleId: module._id,
-        title: moduleName,
-        description: moduleDescription,
-        content: `${moduleName}\n\n${moduleDescription}\n\nComplete the practical exercise and review the mentor feedback.`,
-        videoUrl: "",
-        order: 1,
-        completed: false,
-        isPublished: true,
-      });
+    for (let moduleIndex = 0; moduleIndex < moduleTitles.length; moduleIndex += 1) {
+      const moduleTitle = `Module ${String(moduleIndex + 1).padStart(2, "0")}`;
+      const module = await Modules.findOneAndUpdate(
+        { courseId: course._id, order: moduleIndex + 1 },
+        {
+          $set: {
+            title: moduleTitle,
+            description: `Explore ${moduleTitles[moduleIndex]} through guided instruction, demonstrations, and practical application.`,
+            isPublished: true,
+          },
+        },
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: { courseId: course._id, order: moduleIndex + 1 } },
+      );
+      finalLesson = await Lessons.findOneAndUpdate(
+        { courseId: course._id, moduleId: module._id, order: 1 },
+        {
+          $set: {
+            title: moduleTitles[moduleIndex],
+            description: `Learn and apply ${moduleTitles[moduleIndex]} with a mentor-reviewed practice task.`,
+            content: `${moduleTitles[moduleIndex]}\n\nComplete the practical exercise and apply the concept to the course project.`,
+            videoUrl: "", completed: false, isPublished: true,
+          },
+        },
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: { courseId: course._id, moduleId: module._id, order: 1 } },
+      );
     }
-
-    const quizQuestions = [
+    await Quizzes.findOneAndUpdate(
+      { courseId: course._id, title: `${title} Knowledge Check` },
       {
-        title: `${data.title} Knowledge Check 1`,
-        content: `Which outcome best reflects the goal of ${data.title}?`,
-        options: [
-          { text: "Build practical skills through structured learning and projects", isCorrect: true },
-          { text: "Memorize definitions without practice", isCorrect: false },
-          { text: "Avoid mentor and peer support", isCorrect: false },
-          { text: "Skip assessments and project work", isCorrect: false },
-        ],
-        explanation: "VELHU learning combines structured lessons, practical projects, mentor support, and assessments.",
-        difficulty: "easy",
+        $set: {
+          userId: instructor._id,
+          lessonId: finalLesson._id,
+          type: "mcq",
+          content: `Which learning method best supports mastery of ${title}?`,
+          options: [
+            { text: "Structured lessons with practical projects and mentor feedback", isCorrect: true },
+            { text: "Watching without completing exercises", isCorrect: false },
+            { text: "Skipping assessments", isCorrect: false },
+            { text: "Avoiding real-world application", isCorrect: false },
+          ],
+          explanation: "Practical projects and mentor feedback turn concepts into career-ready skills.",
+          points: 5, difficulty: "medium", isAnswered: false,
+        },
       },
-      {
-        title: `${data.title} Knowledge Check 2`,
-        content: `Which learning activity is most important for mastering ${data.title}?`,
-        options: [
-          { text: "Complete hands-on projects and apply feedback", isCorrect: true },
-          { text: "Watch lessons only once", isCorrect: false },
-          { text: "Ignore practical exercises", isCorrect: false },
-          { text: "Skip the course modules", isCorrect: false },
-        ],
-        explanation: "Hands-on projects help learners convert concepts into practical, career-ready skills.",
-        difficulty: "medium",
-      },
-      {
-        title: `${data.title} Knowledge Check 3`,
-        content: `Which VELHU learning resource supports progress in ${data.title}?`,
-        options: [
-          { text: "Mentor support and a completion certificate", isCorrect: true },
-          { text: "Unstructured study only", isCorrect: false },
-          { text: "No project review", isCorrect: false },
-          { text: "No final assessment", isCorrect: false },
-        ],
-        explanation: "Mentor guidance, practical projects, assessments, and certificates provide measurable learning outcomes.",
-        difficulty: "medium",
-      },
-    ];
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: { courseId: course._id, title: `${title} Knowledge Check` } },
+    );
 
-    for (const question of quizQuestions) {
-      await Quizzes.create({
-        userId: instructor._id,
-        lessonId: finalLesson._id,
-        courseId: course._id,
-        type: "mcq",
-        title: question.title,
-        content: question.content,
-        options: question.options,
-        explanation: question.explanation,
-        points: 5,
-        difficulty: question.difficulty,
-        isAnswered: false,
-      });
-    }
-
-    console.log(`Seeded ${data.title}`);
+    const [learnerName, roleTag] = learnerNames[index];
+    const learner = await Users.findOneAndUpdate(
+      { email: `learner${index + 1}@velhu.in` },
+      { $set: { name: learnerName, role_id: studentRole._id, isEmailVerified: true } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: { password: await bcrypt.hash("VelhuLearner@2026", 12) } },
+    );
+    await UserDetails.findOneAndUpdate(
+      { user_id: learner._id },
+      { $set: { phone: "", username: `learner-${index + 1}`, instructorStatus: "none" } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+    );
+    await Reviews.findOneAndUpdate(
+      { userId: learner._id, courseId: course._id },
+      {
+        $set: {
+          rating: 4.5 + ((index % 3) * 0.25),
+          comment: `${title} helped me understand the concepts step by step and apply them to a useful portfolio project.`,
+          learnerName, roleTag, categoryName, isApproved: true,
+        },
+      },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+    );
+    console.log(`Seeded ${title}`);
   }
 
-  console.log("VELHU seed data completed successfully.");
+  console.log(`VELHU seed completed: ${courseSeed.length} courses across ${exactCategories.length} categories.`);
   await mongoose.disconnect();
 }
 
 seed().catch(async (error) => {
   console.error("VELHU seed data failed:", error);
-  await mongoose.disconnect().catch(() => {});
+  await mongoose.disconnect().catch(() => { });
   process.exit(1);
 });

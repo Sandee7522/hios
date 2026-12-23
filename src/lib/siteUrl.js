@@ -9,7 +9,7 @@ export function getSiteUrl() {
     return String(configuredUrl).trim().replace(/\/+$/, "");
 }
 
-export function getAbsoluteSiteUrl(path = "") {
+export function getAbsoluteSiteUrl(path = "") { 
     const baseUrl = getSiteUrl();
     const normalizedPath = String(path).trim();
 

@@ -35,7 +35,7 @@ export const metadata = {
 };
 
 import Providers from "./providers";
-import Footer from "@/components/landing/Footer";
+import GlobalCallChrome from "@/components/common/GlobalCallChrome";
 import { OrganizationSchema } from "@/components/seo/JsonLd";
 
 const baseUrl = getSiteUrl();
@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
       >
         <OrganizationSchema baseUrl={baseUrl} />
         <Providers>{children}</Providers>
-        <Footer />
+        <GlobalCallChrome />
       </body>
     </html>
   );

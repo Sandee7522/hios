@@ -29,7 +29,8 @@ export default function DashboardPage() {
                     router.replace('/dashboard/instractor-dashboard');
                     break;
                 case 'user':
-                    router.replace('/dashboard/courses');
+                case 'student':
+                        router.replace('/dashboard/overview');
                     break;
                 default:
                     // If role is not recognized, redirect to login

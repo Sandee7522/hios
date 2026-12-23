@@ -29,6 +29,7 @@ export const UPDATE_PROFILE = `${API_URL}/auth/profile/updateProfile`;
 export const GET_PROFILE_BY_ID = (userId) => `${API_URL}/auth/profile/getProfileById/${userId}`;
 export const GET_ALL_CATEGORY = `${API_URL}/category/getAllCategory`;
 export const GET_ALL_COURSES = `${API_URL}/courses/getAllCourse`;
+export const GET_STUDENT_REVIEWS = `${API_URL}/reviews`;
 export const GET_COURSE_BY_SLUG = (slug) => `${API_URL}/courses/${slug}`;
 export const GET_COURSE_DETAILS = (courseId) => `${API_URL}/courses/courseDetails?courseId=${courseId}`;
 export const GET_ALL_MODULES_BYID = `${API_URL}/module&Lessons/getModuleById`;

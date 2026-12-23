@@ -39,7 +39,7 @@ export default function MyCoursesPage() {
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-3xl font-bold text-white mb-8"
+          className="mb-8 text-3xl font-bold text-slate-800"
         >
           My Courses
         </motion.h1>
@@ -56,7 +56,7 @@ export default function MyCoursesPage() {
               You are not enrolled in any courses yet.
             </p>
             <Link
-              href="/dashboard/component"
+              href="/dashboard/courses"
               className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition"
             >
               Browse Courses
@@ -74,7 +74,7 @@ export default function MyCoursesPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.08 }}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm overflow-hidden hover:border-blue-500/30 transition-all duration-300"
+                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_4px_16px_rgba(15,23,42,.06)] transition-all duration-300 hover:border-blue-300 hover:shadow-[0_10px_24px_rgba(15,23,42,.10)]"
                 >
                   {/* Thumbnail */}
                   {course.thumbnail && (
@@ -107,13 +107,13 @@ export default function MyCoursesPage() {
 
                   <div className="p-5 space-y-3">
                     {/* Title */}
-                    <h2 className="text-lg font-semibold text-white line-clamp-2">
+                    <h2 className="line-clamp-2 text-lg font-semibold text-slate-800">
                       {course.title}
                     </h2>
 
                     {/* Instructor */}
                     {course.instructorId?.name && (
-                      <p className="text-sm text-slate-400">
+                      <p className="text-sm text-slate-500">
                         {course.instructorId.name}
                       </p>
                     )}

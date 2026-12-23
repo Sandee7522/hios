@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[rgba(6,13,41,0.72)] backdrop-blur-[16px]">
+    <footer className="pb-12 border-t border-white/10 bg-[rgba(6,13,41,0.72)] backdrop-blur-[16px]">
       <div className="mx-auto max-w-[1380px] px-5 py-14 md:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr]">
           <div>
@@ -46,7 +46,7 @@ export default function Footer() {
             <h3 className="font-bold text-white">Contact</h3>
             <div className="mt-5 space-y-4 text-sm text-slate-200/65">
               <p className="flex gap-3"><MapPin size={17} className="shrink-0 text-blue-100" />Noida, Delhi NCR</p>
-              <a className="flex gap-3 hover:text-white" href="tel:+919794403924"><Phone size={17} className="shrink-0 text-blue-100" />+91 97944 03924</a>
+              <a className="flex gap-3 hover:text-white" href="tel:+916389427931"><Phone size={17} className="shrink-0 text-blue-100" />+91 97944 03924</a>
               <a className="flex gap-3 hover:text-white" href="mailto:velhusupport@gmail.com"><Mail size={17} className="shrink-0 text-blue-100" />velhusupport@gmail.com</a>
             </div>
           </div>

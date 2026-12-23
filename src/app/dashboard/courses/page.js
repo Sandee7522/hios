@@ -10,6 +10,21 @@ export default function CoursesPage() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeFormat, setActiveFormat] = useState("All Formats");
+
+  const categoryTabs = [
+    "All",
+    "Data Science & Analytics",
+    "AI/ML Engineering",
+    "Digital Marketing With AI",
+    "Banking & Finance",
+    "The Marketing Garage",
+    "Software Development Courses",
+    "DSA Courses",
+    "Video Editing",
+  ];
+  const formatTabs = ["All Formats", "Live + Recorded", "Live Interactive"];
 
   const fetchCourses = async () => {
     setLoading(true);
@@ -47,6 +62,17 @@ export default function CoursesPage() {
     fetchCourses();
   }, []);
 
+  const formatDuration = (duration) => {
+    if (!duration) return "Duration not set";
+    if (typeof duration === "string") return duration;
+    const hours = Number(duration.hours || 0);
+    const minutes = Number(duration.minutes || 0);
+    if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
+    if (hours > 0) return `${hours} hours`;
+    if (minutes > 0) return `${minutes} minutes`;
+    return "Duration not set";
+  };
+
   if (loading) {
     return (
       <DashboardLayout role="user">
@@ -77,101 +103,116 @@ export default function CoursesPage() {
 
   return (
     <DashboardLayout role="user">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <h1 className="text-3xl font-bold text-white">Explore Courses</h1>
-          <p className="text-slate-400 text-sm mt-1">
-            {courses.length} courses available
-          </p>
+      <div className="mx-auto max-w-[1180px]">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-9">
+          <h1 className="text-[26px] font-bold text-slate-800">Choose Your Path</h1>
         </motion.div>
 
-        {/* Course Grid */}
+        <div className="dashboard-filter-row no-scrollbar mb-1 flex gap-2 overflow-x-auto whitespace-nowrap">
+          {categoryTabs.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              className={`h-[44px] shrink-0 rounded-xl border px-4 text-sm transition ${
+                activeCategory === category
+                  ? "border-[#5673c4] bg-[#eef3ff] text-slate-950"
+                  : "border-slate-200 bg-white text-slate-950 hover:border-slate-300"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+        <div className="dashboard-filter-row no-scrollbar mb-8 flex gap-2 overflow-x-auto whitespace-nowrap" aria-label="Course format filters">
+          {formatTabs.map((format) => (
+            <button
+              key={format}
+              type="button"
+              onClick={() => setActiveFormat(format)}
+              className={`h-10 shrink-0 rounded-full border px-4 text-xs font-semibold transition ${
+                activeFormat === format
+                  ? "border-[#ef4056] bg-[#fff5f6] text-slate-950"
+                  : "border-slate-200 bg-white text-slate-950"
+              }`}
+            >
+              {format}
+            </button>
+          ))}
+        </div>
+
         {courses.length === 0 ? (
-          <p className="text-slate-500 text-center py-16">
+          <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-slate-500">
             No courses available right now.
-          </p>
+          </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {courses.map((course, i) => (
-              <motion.div
-                key={course._id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
-              >
-                <Link href={`/courses/${course.slug}`}>
-                  <div className="group rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden cursor-pointer hover:border-blue-500/25 transition-all duration-300 hover:-translate-y-1">
-                    {/* Thumbnail */}
-                    <div className="relative aspect-video overflow-hidden bg-slate-800">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {courses
+              .filter((course) => {
+                const categoryName =
+                  course.categoryId?.name ||
+                  course.category?.name ||
+                  course.category ||
+                  "";
+                const matchesCategory = activeCategory === "All" || categoryName === activeCategory;
+                const matchesFormat = activeFormat === "All Formats" || course.format === activeFormat;
+                return matchesCategory && matchesFormat;
+              })
+              .map((course, i) => (
+                <motion.div
+                  key={course._id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.04, duration: 0.35 }}
+                >
+                  <Link href={`/courses/${course.slug}`} className="block overflow-hidden rounded-[12px] border border-slate-200 bg-white no-underline shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(15,23,42,0.12)]">
+                    <div className="relative aspect-[16/8.8] overflow-hidden bg-slate-100">
                       {course.thumbnail ? (
                         <img
                           src={course.thumbnail}
                           alt={course.title}
                           onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/velhu-course-placeholder.svg"; }}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-cover"
                           loading="lazy"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-slate-600 text-sm">
-                          No Image
-                        </div>
-                      )}
-
-                      {/* Level badge */}
-                      {course.level && (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider bg-black/50 text-white backdrop-blur-sm border border-white/10">
-                          {course.level}
-                        </span>
+                        <div className="flex h-full items-center justify-center text-sm text-slate-400">No Image</div>
                       )}
                     </div>
-
-                    {/* Content */}
-                    <div className="p-5 space-y-3">
-                      {/* Title */}
-                      <h3 className="text-base font-semibold text-white line-clamp-2 group-hover:text-blue-400 transition-colors">
+                    <div className="px-4 pb-4 pt-3">
+                      <h3 className="line-clamp-2 min-h-[44px] text-[15px] font-bold leading-[22px] text-slate-800">
                         {course.title}
                       </h3>
-
-                      {/* Instructor */}
-                      <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">
-                          {(course.instructorId?.name || "U").charAt(0).toUpperCase()}
-                        </div>
-                        <span className="text-sm text-slate-400 truncate">
-                          {course.instructorId?.name || "Unknown"}
-                        </span>
-                      </div>
-
-                      {/* Price */}
-                      <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-lg font-bold text-white">
-                            {course.currency || "INR"}{" "}
-                            {Number(course.totalFee || 0).toLocaleString()}
-                          </span>
-                          {course.discount > 0 && course.price > 0 && (
-                            <span className="text-xs text-slate-500 line-through">
-                              {course.currency || "INR"} {course.price.toLocaleString()}
-                            </span>
-                          )}
-                        </div>
-                        {course.discount > 0 && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/20">
-                            {course.discount}% OFF
-                          </span>
-                        )}
+                      <div className="mt-5 flex items-center gap-4 border-t border-slate-100 pt-3 text-xs text-[#60739f]">
+                        <span>{formatDuration(course.duration)}</span>
+                        <span>{course.enrollmentCount || 0} Enrolled</span>
                       </div>
                     </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                  </Link>
+                </motion.div>
+              ))}
           </div>
+        )}
+
+        {courses.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-4 text-xl font-bold text-slate-800">Top Pick Masterclass</h2>
+            <div className="grid overflow-hidden rounded-[14px] border border-slate-200 bg-white md:grid-cols-[300px_1fr]">
+              <div className="min-h-[210px] bg-gradient-to-br from-[#eef4ff] to-[#dbe8ff]">
+                {courses[0]?.thumbnail ? (
+                  <img src={courses[0].thumbnail} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-slate-400">Masterclass</div>
+                )}
+              </div>
+              <div className="flex flex-col justify-center px-6 py-5">
+                <p className="text-[20px] font-bold leading-7 text-slate-800">{courses[0]?.title}</p>
+                <p className="mt-4 text-sm text-[#60739f]">
+                  Live session · Friday, 7:00 pm to 8:00 pm
+                </p>
+              </div>
+            </div>
+          </section>
         )}
       </div>
     </DashboardLayout>

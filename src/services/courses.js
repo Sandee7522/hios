@@ -1,4 +1,4 @@
-import { Categories, Courses, CourseDetails, Lessons, Modules } from "@/models/schemaModal";
+import { Categories, Courses, CourseDetails, Enrollments, Lessons, Modules } from "@/models/schemaModal";
 import mongoose from "mongoose";
 import slugify from "slugify";
 
@@ -365,9 +365,25 @@ export default class CourseServises {
         Courses.countDocuments(query),
       ]);
 
+      const courseIds = courses.map((course) => course._id);
+      const enrollmentCounts = courseIds.length
+        ? await Enrollments.aggregate([
+            { $match: { courseId: { $in: courseIds } } },
+            { $group: { _id: "$courseId", count: { $sum: 1 } } },
+          ])
+        : [];
+      const enrollmentCountByCourse = new Map(
+        enrollmentCounts.map((item) => [String(item._id), item.count]),
+      );
+
+      const coursesWithEnrollmentCount = courses.map((course) => ({
+        ...course,
+        enrollmentCount: enrollmentCountByCourse.get(String(course._id)) || 0,
+      }));
+
       return {
         success: true,
-        data: courses,
+        data: coursesWithEnrollmentCount,
         pagination: {
           total,
           page: pageNumber,

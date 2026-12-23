@@ -1071,8 +1071,8 @@ export default function CourseDetailPage() {
                           onClick={() => setPaymentPercent(percent)}
                           disabled={paying}
                           className={`relative py-3 rounded-xl font-semibold text-sm transition-all duration-300 overflow-hidden ${paymentPercent === percent
-                              ? "bg-blue-500 text-white shadow-lg shadow-blue-500/25"
-                              : "bg-white/5 text-slate-400 hover:bg-white/10 border border-white/10 hover:border-white/20"
+                            ? "bg-blue-500 text-white shadow-lg shadow-blue-500/25"
+                            : "bg-white/5 text-slate-400 hover:bg-white/10 border border-white/10 hover:border-white/20"
                             }`}
                         >
                           {paymentPercent === percent && (
@@ -1089,7 +1089,7 @@ export default function CourseDetailPage() {
                   </div>
 
                   {/* CTA Button — Razorpay Payment */}
-                  <motion.button
+                  {/* <motion.button
                     whileHover={!paying ? { scale: 1.02 } : {}}
                     whileTap={!paying ? { scale: 0.98 } : {}}
                     onClick={handlePayment}
@@ -1116,7 +1116,29 @@ export default function CourseDetailPage() {
                         Pay {course.currency || "INR"} {getPayAmount()}
                       </>
                     )}
-                  </motion.button>
+                  </motion.button> */}
+
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href="tel:+916389427931"
+                      className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3 text-sm font-semibold text-white transition hover:border-blue-300/50 hover:bg-white/[0.12]"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.34 1.9.66 2.81a2 2 0 0 1-.45 2.11L8.05 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.54 2.81.66A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                      Call Now
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => router.push("/contact")}
+                      className="min-h-11 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 px-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:from-blue-600 hover:to-blue-700"
+                    >
+                      Contact Us
+                    </button>
+                  </div>
+
+
 
                   {/* Trust indicators */}
                   <div className="flex items-center justify-center gap-4 pt-2">

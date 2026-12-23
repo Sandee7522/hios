@@ -65,7 +65,7 @@ export default function ContactPageClient() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {[
                 { icon: MapPin, label: "Location", value: "Noida, Delhi NCR", href: "https://www.vellhu.com/" },
-                { icon: Phone, label: "Phone", value: "+91 97944 03924", href: "tel:+919794403924" },
+                { icon: Phone, label: "Phone", value: "+91 97944 03924", href: "tel:+916389427931" },
                 { icon: Mail, label: "Email", value: "velhusupport@gmail.com", href: "mailto:velhusupport@gmail.com" },
               ].map((item, index) => (
                 <ScrollReveal key={item.label} delay={index * 0.06}>
